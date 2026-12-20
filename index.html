@@ -410,7 +410,7 @@
     <button type="button" class="option personHelmetColor" data-color="#facc15">सुनहरा</button>
     <button type="button" class="option personHelmetColor" data-color="#111111">काला</button>
   </div>
-
+  
   <h4>⚔️ Weapon / Tool (हथियार व औज़ार)</h4>
   <div class="optionRow" style="align-items:center;">
     <select id="weaponSelect" class="toolSelect" style="flex:1;">
@@ -505,6 +505,101 @@
     <button type="button" class="option" onclick="toggleSeveredPart(selectedEntity, 'legL')">बायाँ पैर</button>
     <button type="button" class="option" onclick="toggleSeveredPart(selectedEntity, 'waist')">कमर से नीचे</button>
   </div>
+<!-- 🖼️ PNG Hand & Ground Prop Mobile UI (↺ रीसेट बटन के साथ) -->
+<div style="background:transparent; border:1px solid rgba(255,255,255,0.25); padding:10px; border-radius:10px; margin-top:8px; color:#f8fafc; font-size:12px;">
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+    <span style="font-weight:bold;">🖼️ PNG प्रॉप (हाथ या ग्राउंड)</span>
+    <button id="pngResetAllBtn" type="button" style="padding:2px 8px; border-radius:5px; background:transparent; color:#fff; border:1px solid rgba(255,255,255,0.4); font-size:11px; cursor:pointer;">
+      ↺ सब रीसेट
+    </button>
+  </div>
+
+  <!-- एक ही लाइन में ऑप्शन, अपलोड और हटाने का बटन -->
+  <div style="display:flex; gap:6px; margin-bottom:8px;">
+    <select id="pngHandSide" style="width:36%; padding:6px; border-radius:6px; background:transparent; color:#fff; border:1px solid rgba(255,255,255,0.4);">
+      <option value="ground" style="color:#000;">ग्राउंड पर</option>
+      <option value="R" style="color:#000;">दायाँ हाथ (R)</option>
+      <option value="L" style="color:#000;">बायाँ हाथ (L)</option>
+    </select>
+    <label for="pngFileInput" style="width:44%; text-align:center; padding:6px; border-radius:6px; background:transparent; color:#fff; border:1px solid rgba(255,255,255,0.4); font-weight:bold; cursor:pointer;">
+      PNG चुनें
+    </label>
+    <input type="file" id="pngFileInput" accept="image/png,image/webp" style="display:none;" />
+    <button id="pngRemoveBtn" type="button" style="width:20%; padding:6px; border-radius:6px; background:transparent; color:#fff; border:1px solid rgba(255,255,255,0.4); cursor:pointer;">
+      ✕
+    </button>
+  </div>
+
+  <!-- साइज, पोज़िशन और रोटेशन स्लाइडर (रोटेशन के साथ ↺ सीधा बटन) -->
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+   <label>साइज: <input id="pngScale" type="range" min="0.1" max="15.0" step="0.1" value="1.0" style="width:100%;"></label>
+    <div>
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span>रोटेशन: <span id="pngRotVal">0°</span></span>
+        <button id="pngResetRotBtn" type="button" title="सीधा करें" style="padding:0 6px; border-radius:4px; background:transparent; color:#fff; border:1px solid rgba(255,255,255,0.4); font-size:11px; cursor:pointer;">↺</button>
+      </div>
+      <input id="pngRotZ" type="range" min="-3.14" max="3.14" step="0.05" value="0" style="width:100%;">
+    </div>
+  <label>बाएँ-दाएँ (X): <input id="pngPosX" type="range" min="-15.0" max="15.0" step="0.1" value="0" style="width:100%;"></label>
+    <label>ऊपर-नीचे (Y): <input id="pngPosY" type="range" min="-5.0" max="12.0" step="0.1" value="0.5" style="width:100%;"></label>
+    <label style="grid-column: span 2;">आगे-पीछे (Z): <input id="pngPosZ" type="range" min="-15.0" max="15.0" step="0.1" value="0" style="width:100%;"></label>
+    <!-- 🆕 Y-Axis रोटेशन (गोल घुमाना) स्लाइडर + ↺ बटन -->
+    <div>
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span>गोल घुमाएँ (Y): <span id="pngRotYVal">0°</span></span>
+        <button id="pngResetRotYBtn" type="button" title="सीधा करें" style="padding:0 6px; border-radius:4px; background:transparent; color:#fff; border:1px solid rgba(255,255,255,0.4); font-size:11px; cursor:pointer;">↺</button>
+      </div>
+      <input id="pngRotY" type="range" min="-3.14" max="3.14" step="0.05" value="0" style="width:100%;">
+    </div>
+  </div>
+</div>
+<!-- 🎛️ ऑल-इन-वन साउंड व ऑटो-सिंक कंट्रोल बॉक्स -->
+<div style="background:transparent; border:1px solid rgba(255,255,255,0.25); padding:10px; border-radius:10px; margin-top:8px; color:#f8fafc; font-size:12px;">
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+    <span style="font-weight:bold;">🔊 साउंड सिस्टम (सभी आवाज़ें)</span>
+    <button id="sndStopAllBtn" type="button" style="padding:2px 8px; border-radius:5px; background:transparent; color:#fff; border:1px solid rgba(255,255,255,0.4); font-size:11px; cursor:pointer;">
+      ■ सब रोकें
+    </button>
+  </div>
+
+  <!-- कैटेगरी और साउंड चुनने का ड्रॉपडाउन -->
+  <div style="display:flex; gap:6px; margin-bottom:6px;">
+    <select id="sndCategory" style="width:42%; padding:6px; border-radius:6px; background:transparent; color:#fff; border:1px solid rgba(255,255,255,0.4);">
+      <option value="action" style="color:#000;">एक्शन / एनिमेशन</option>
+      <option value="expression" style="color:#000;">एक्सप्रेशन / आवाज़</option>
+      <option value="animal" style="color:#000;">जानवर (आवाज़ व कदम)</option>
+      <option value="vehicle" style="color:#000;">वेहिकल (चालू/ब्रेक/बंद)</option>
+      <option value="bg" style="color:#000;">बैकग्राउंड (बारिश/तूफ़ान)</option>
+    </select>
+    <select id="sndType" style="width:58%; padding:6px; border-radius:6px; background:transparent; color:#fff; border:1px solid rgba(255,255,255,0.4);">
+      <option value="walk" style="color:#000;">कदम (Walk)</option>
+    </select>
+  </div>
+
+  <!-- प्ले, लूप और कस्टम MP3 एक ही लाइन में -->
+  <div style="display:flex; gap:6px; margin-bottom:6px;">
+    <button id="sndPlayBtn" type="button" style="width:32%; padding:6px; border-radius:6px; background:transparent; color:#fff; border:1px solid rgba(255,255,255,0.4); font-weight:bold; cursor:pointer;">
+      ▶ बजाएँ
+    </button>
+    <button id="sndLoopBtn" type="button" style="width:32%; padding:6px; border-radius:6px; background:transparent; color:#fff; border:1px solid rgba(255,255,255,0.4); cursor:pointer;">
+      ↻ लूप: बंद
+    </button>
+    <label for="sndFileInput" style="width:36%; text-align:center; padding:6px; border-radius:6px; background:transparent; color:#fff; border:1px solid rgba(255,255,255,0.4); cursor:pointer;">
+      + MP3 चुनें
+    </label>
+    <input type="file" id="sndFileInput" accept="audio/*" style="display:none;" />
+  </div>
+
+  <!-- वॉल्यूम स्लाइडर + ऑटो-सिंक बटन एक साथ -->
+  <div style="display:flex; align-items:center; gap:8px;">
+    <label style="flex:1;">वॉल्यूम: <span id="sndVolVal">70%</span>
+      <input id="sndVolume" type="range" min="0" max="1" step="0.05" value="0.7" style="width:100%;">
+    </label>
+    <button id="sndAutoSyncBtn" type="button" style="padding:6px 8px; border-radius:6px; background:transparent; color:#fff; border:1px solid rgba(255,255,255,0.4); font-size:11px; font-weight:bold; cursor:pointer; white-space:nowrap;">
+      🔄 ऑटो-सिंक: चालू
+    </button>
+  </div>
+</div>
 </section>
 
 <!-- 🦁 2. CREATURES PANEL -->
@@ -550,11 +645,11 @@
     <button type="button" class="option animalBtn" data-animal="shark">🦈 Shark</button>
     <button type="button" class="option animalBtn" data-animal="dolphin">🐬 Dolphin</button>
     <button type="button" class="option animalBtn" data-animal="fish">🐠 Fish</button>
-   <button type="button" class="option addAquaticBtn" data-creature="crocodile">🐊 मगरमच्छ</button>
-<button type="button" class="option addAquaticBtn" data-creature="frog">🐸 मेंढक</button>
-<button type="button" class="option addAquaticBtn" data-creature="octopus">🐙 ऑक्टोपस</button>
-       <button type="button" class="option animalBtn" data-animal="crab">🦀 Crab</button>
-    <button type="button" class="option vehicleBtn" data-vehicle="car">🚗 Car</button>
+    <button type="button" class="option animalBtn" data-animal="crocodile">🐊 मगरमच्छ</button>
+    <button type="button" class="option animalBtn" data-animal="frog">🐸 मेंढक</button>
+    <button type="button" class="option animalBtn" data-animal="octopus">🐙 ऑक्टोपस</button>
+    <button type="button" class="option animalBtn" data-animal="crab">🦀 Crab</button>
+      <button type="button" class="option vehicleBtn" data-vehicle="car">🚗 Car</button>
     <button type="button" class="option vehicleBtn" data-vehicle="bus">🚌 Bus</button>
     <button type="button" class="option vehicleBtn" data-vehicle="rath">🛕 Rath</button>
     <button type="button" class="option vehicleBtn" data-vehicle="boat">⛵ Boat</button>
@@ -618,7 +713,7 @@
     <button type="button" class="option poseBtn" data-pose="meditate">🧘 Meditate</button>
     <button type="button" class="option poseBtn" data-pose="sleep">🛌 Sleep</button>
   </div>
-
+  
   <h4>🎬 Action & Story Animations</h4>
   <div class="optionRow">
     <button type="button" class="option animBtn" data-anim="horseMount">🐎 घोड़े पर चढ़ना</button>
@@ -659,7 +754,22 @@
     <button type="button" class="option animalAnimBtn" data-anim="sit">🐾 Sit (चारों पैरों पर)</button>
     <button type="button" class="option animalAnimBtn" data-anim="sitHind">🐕 Sit Upright</button>
     <button type="button" class="option animalAnimBtn" data-anim="coil" style="background:#0f766e;">🌀 Coil (साँप कुंडली)</button>
-  </div>
+    <!-- 🐒 Monkey 2-Leg & 4-Leg Controls -->
+<div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:6px;">
+  <button type="button" onclick="setMonkeyAction('bipedal', 'walk')" style="padding:6px 10px; border-radius:6px; border:none; background:#b45309; color:#fff; font-weight:bold;">
+    🧍 बंदर: 2-पैर Walk
+  </button>
+  <button type="button" onclick="setMonkeyAction('bipedal', 'run')" style="padding:6px 10px; border-radius:6px; border:none; background:#9a3412; color:#fff; font-weight:bold;">
+    🏃 बंदर: 2-पैर Run
+  </button>
+  <button type="button" onclick="setMonkeyAction('quad', 'walk')" style="padding:6px 10px; border-radius:6px; border:none; background:#0f766e; color:#fff; font-weight:bold;">
+    🐒 बंदर: 4-पैर Walk
+  </button>
+  <button type="button" onclick="setMonkeyAction('quad', 'run')" style="padding:6px 10px; border-radius:6px; border:none; background:#065f46; color:#fff; font-weight:bold;">
+    ⚡ बंदर: 4-पैर Run
+  </button>
+</div>
+      </div>
 </section>
 
 <!-- 🦴 4. MANUAL JOINTS PANEL -->
@@ -1003,10 +1113,9 @@ function getProceduralTexture(type, baseColorHex = "#ffffff") {
   return tex;
 }
 
-function rebuildPersonMesh(entity) {
+  function rebuildPersonMesh(entity) {
   const { group, data } = entity;
   while (group.children.length) group.remove(group.children[0]);
-  
 
   const isBoy = data.gender === "boy";
   const skinHex = data.skin || "#f4c9a3";
@@ -1027,7 +1136,7 @@ function rebuildPersonMesh(entity) {
   bodyRoot.scale.setScalar(ageScale);
   entity.parts = { bodyRoot };
   group.add(bodyRoot);
-  
+
   const isMonkeyChar = Boolean(data && (data.isMonkey || data.animal === "monkey" || data.charType === "monkey" || data.type === "monkey"));
 
   if (isMonkeyChar) {
@@ -1077,6 +1186,7 @@ function rebuildPersonMesh(entity) {
     entity.parts.waistPivot = waistPivot;
     entity.parts.waist = waistPivot;
     entity.parts.torso = waistPivot;
+    entity.parts.isMonkey = true;
 
     const mTorsoPts = [
       new THREE.Vector2(0.105, 0.00),
@@ -1104,7 +1214,7 @@ function rebuildPersonMesh(entity) {
     waistPivot.add(mNeck);
     entity.parts.neck = mNeck;
 
-    // 3. पूरा सिर, आँखें और गुलाबी थूथन (बिना किसी बाहर निकले अंडाकार गोले के)
+    // 3. पूरा सिर, आँखें और गुलाबी थूथन
     const mHead = new THREE.Group();
     mHead.position.set(0, 0.69, 0.02);
     entity.parts.head = mHead;
@@ -1138,7 +1248,6 @@ function rebuildPersonMesh(entity) {
     const snoutGroup = new THREE.Group();
     snoutGroup.position.set(0, -0.056, 0.186);
 
-    // छोटा गुलाबी नाक + दो गहरे छेद
     const noseBridge = new THREE.Mesh(new THREE.SphereGeometry(0.020, 14, 12), pinkNoseMat);
     noseBridge.scale.set(1.15, 0.65, 0.72);
     noseBridge.position.set(0, 0.032, 0.042);
@@ -1149,7 +1258,6 @@ function rebuildPersonMesh(entity) {
       snoutGroup.add(hole);
     });
 
-    // नाक के नीचे बीच में दोनों तरफ़ बंटा उभरा हिस्सा
     const upperLipPivot = new THREE.Group();
     upperLipPivot.position.set(0, 0.002, 0.032);
     [-0.025, 0.025].forEach(mx => {
@@ -1165,7 +1273,6 @@ function rebuildPersonMesh(entity) {
     entity.parts.upperLip = upperLipPivot;
     snoutGroup.add(upperLipPivot);
 
-    // अंदरूनी मुँह और ऊपरी सफ़ेद दाँत
     const mInnerMouth = new THREE.Mesh(new THREE.SphereGeometry(0.046, 14, 12), new THREE.MeshBasicMaterial({ color: 0x450a0a }));
     mInnerMouth.scale.set(1.05, 0.52, 0.55);
     mInnerMouth.position.set(0, -0.014, 0.020);
@@ -1177,7 +1284,6 @@ function rebuildPersonMesh(entity) {
     mUpperTeeth.visible = false;
     entity.parts.upperTeeth = mUpperTeeth;
 
-    // निचला गुलाबी जबड़ा (गोलाकार हिस्सा पीछे धंसाया गया है ताकि बाहर बड़ा अंडाकार न दिखे)
     const jawPivot = new THREE.Group();
     jawPivot.position.set(0, -0.014, 0.002);
 
@@ -1433,7 +1539,7 @@ function rebuildPersonMesh(entity) {
   ];
 
   const torsoGeo = new THREE.LatheGeometry(torsoPts, 28);
-  torsoGeo.scale(1.0, 1.0, 0.64); // 0.74 से घटाकर 0.64 किया ताकि आगे-पीछे कमर न निकले
+  torsoGeo.scale(1.0, 1.0, 0.64);
   const torso = new THREE.Mesh(torsoGeo, skinMat);
   torso.position.y = 0.80;
   torso.castShadow = true;
@@ -1446,19 +1552,16 @@ function rebuildPersonMesh(entity) {
     new THREE.Vector2(0.00, 0.06)
   ];
   const pelvisGeo = new THREE.LatheGeometry(pelvisPts, 24);
-  pelvisGeo.scale(1.0, 1.0, 0.66); // 0.78 से घटाकर 0.66 किया ताकि कूल्हे भी कमर के साथ बराबर रहें
+  pelvisGeo.scale(1.0, 1.0, 0.66);
   const hipCap = new THREE.Mesh(pelvisGeo, skinMat);
   hipCap.position.y = 0.80;
 
-  
-
-  
-  const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.068, 0.082, 0.16, 18), skinMat);
+  const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.062, 0.076, 0.16, 18), skinMat);
   neck.position.y = 1.54;
 
   bodyRoot.add(torso, hipCap, neck);
 
-  // 2. Girl Chest Contour (धड़/कमर के साथ जुड़ा हुआ ताकि झुकने पर अलग न हो)
+  // 2. Girl Chest Contour
   if (!isBoy && data.age !== "child") {
     const chestParent = entity.parts.waistPivot || torso;
     const baseOffsetY = chestParent ? chestParent.position.y : 0;
@@ -1471,11 +1574,11 @@ function rebuildPersonMesh(entity) {
     });
   }
 
-  // 3. बड़ा सिर और एक्सप्रेसिव चेहरा
-  const headR = 0.32;
+  // 3. ✅ छोटा और शरीर के अनुपात वाला सिर और चेहरा
+  const headR = 0.22; // 0.32 से घटाकर 0.22 किया ताकि शरीर के हिसाब से बिल्कुल सही लगे
   const hsRatio = headR / 0.25;
   const headGroup = new THREE.Group();
-  headGroup.position.y = 1.84;
+  headGroup.position.y = 1.77; // गर्दन पर सही फिट होने के लिए 1.84 से 1.77 किया
   entity.parts.head = headGroup;
   bodyRoot.add(headGroup);
 
@@ -1485,47 +1588,48 @@ function rebuildPersonMesh(entity) {
   headGroup.add(headMesh);
 
   const cheekMat = new THREE.MeshStandardMaterial({ color: 0xf43f5e, transparent: true, opacity: isBoy ? 0.12 : 0.22, roughness: 0.7 });
-  [-0.145, 0.145].forEach(cx => {
-    const cheek = new THREE.Mesh(new THREE.SphereGeometry(0.056, 14, 14), cheekMat);
+  [-0.098, 0.098].forEach(cx => {
+    const cheek = new THREE.Mesh(new THREE.SphereGeometry(0.038, 14, 14), cheekMat);
     cheek.scale.set(1.1, 0.8, 0.4);
-    cheek.position.set(cx, -0.035, headR - 0.042);
+    cheek.position.set(cx, -0.024, headR - 0.030);
     headGroup.add(cheek);
   });
 
-  [-headR + 0.014, headR - 0.014].forEach(earX => {
-    const ear = new THREE.Mesh(new THREE.SphereGeometry(0.052, 14, 14), skinMat);
+  [-headR + 0.010, headR - 0.010].forEach(earX => {
+    const ear = new THREE.Mesh(new THREE.SphereGeometry(0.036, 14, 14), skinMat);
     ear.scale.set(0.50, 1.25, 0.85);
-    ear.position.set(earX, 0.01, -0.01);
+    ear.position.set(earX, 0.008, -0.008);
     headGroup.add(ear);
   });
 
-  const noseBridge = new THREE.Mesh(new THREE.CylinderGeometry(0.013, 0.024, 0.072, 12), skinMat);
+  const noseBridge = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.016, 0.048, 12), skinMat);
   noseBridge.rotation.x = -0.25;
-  noseBridge.position.set(0, -0.008, headR - 0.012);
-  const noseTip = new THREE.Mesh(new THREE.SphereGeometry(0.026, 12, 12), skinMat);
+  noseBridge.position.set(0, -0.006, headR - 0.008);
+  const noseTip = new THREE.Mesh(new THREE.SphereGeometry(0.018, 12, 12), skinMat);
   noseTip.scale.set(1.15, 0.85, 0.95);
-  noseTip.position.set(0, -0.038, headR + 0.010);
+  noseTip.position.set(0, -0.026, headR + 0.007);
   headGroup.add(noseBridge, noseTip);
 
-  // 💇 3D बाल (पतली-पतली घुमावदार रस्सियाँ / Tapered Rope Strands + Bald विकल्प)
+  // 💇 3D बाल (ऊपर उठाए गए + पीछे की तरफ़ घनी लटें)
   const hs = data.hairStyle || (isBoy ? "short" : "ponytail");
   const hairGroup = new THREE.Group();
   hairGroup.userData.partType = "hair";
   hairGroup.scale.setScalar(hsRatio);
+  hairGroup.position.y = 0.036; // ✅ पूरे बाल एक साथ ऊपर उठाए गए
   headGroup.add(hairGroup);
 
   if (hs !== "bald") {
     const baseR = 0.25;
     const hairBase = new THREE.Mesh(
-      new THREE.SphereGeometry(baseR * 1.03, 28, 24, 0, Math.PI * 2, 0, Math.PI * 0.52),
+      new THREE.SphereGeometry(baseR * 1.03, 28, 24, 0, Math.PI * 2, 0, Math.PI * 0.54),
       hairMat
     );
-    hairBase.scale.set(0.99, 1.03, 1.03);
-    hairBase.position.set(0, 0.045, -0.032);
-    hairBase.rotation.x = -0.28;
+    hairBase.scale.set(0.99, 1.03, 1.04);
+    hairBase.position.set(0, 0.042, -0.034);
+    hairBase.rotation.x = -0.32;
     hairGroup.add(hairBase);
 
-    function addRopeStrand(points, baseRadius = 0.017, tipRatio = 0.12, segs = 12) {
+    function addRopeStrand(points, baseRadius = 0.018, tipRatio = 0.14, segs = 12) {
       const curve = new THREE.CatmullRomCurve3(points);
       for (let i = 0; i < segs; i++) {
         const t0 = i / segs;
@@ -1537,7 +1641,7 @@ function rebuildPersonMesh(entity) {
         const len = p0.distanceTo(p1);
         if (len < 0.0001) continue;
 
-        const segMesh = new THREE.Mesh(new THREE.CylinderGeometry(r1, r0, len * 1.12, 7), hairMat);
+        const segMesh = new THREE.Mesh(new THREE.CylinderGeometry(r1, r0, len * 1.14, 7), hairMat);
         segMesh.position.copy(p0).lerp(p1, 0.5);
         segMesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), p1.clone().sub(p0).normalize());
         hairGroup.add(segMesh);
@@ -1551,39 +1655,40 @@ function rebuildPersonMesh(entity) {
         new THREE.Vector3(side * (baseR * 0.85), 0.14, 0.02),
         new THREE.Vector3(side * (baseR * 0.99), 0.04, 0.04),
         new THREE.Vector3(side * (baseR * 0.95), dropY, 0.055)
-      ], 0.016, 0.12, 10);
+      ], 0.017, 0.12, 10);
 
       addRopeStrand([
         new THREE.Vector3(side * (baseR * 0.82), 0.13, -0.03),
         new THREE.Vector3(side * (baseR * 0.98), 0.02, -0.02),
         new THREE.Vector3(side * (baseR * 0.94), dropY - 0.02, 0.00)
-      ], 0.015, 0.12, 10);
+      ], 0.016, 0.12, 10);
     });
 
-    // पीछे गर्दन की पतली घुमावदार रस्सियाँ
-    const napeCount = 11;
+    // ✅ पीछे गर्दन की लटें (11 से बढ़ाकर 24 किया + मोटाई बढ़ाकर घना किया)
+    const napeCount = 24;
     for (let i = 0; i < napeCount; i++) {
       const frac = (i / (napeCount - 1)) - 0.5;
-      const ang = frac * Math.PI * 0.95;
+      const ang = frac * Math.PI * 1.05;
       const nx = Math.sin(ang) * baseR;
       const nz = -Math.cos(ang) * baseR;
       const wave = Math.sin(i * 1.6) * 0.014;
+      const layer = (i % 2 === 0) ? 1.0 : 0.94;
       addRopeStrand([
-        new THREE.Vector3(nx * 0.65, 0.18, nz * 0.65),
-        new THREE.Vector3(nx * 0.98, 0.03, nz * 0.98),
-        new THREE.Vector3(nx * 1.02 + wave, -0.14, nz * 0.96)
-      ], 0.017, 0.14, 10);
+        new THREE.Vector3(nx * 0.65, 0.19, nz * 0.65),
+        new THREE.Vector3(nx * 0.99 * layer, 0.03, nz * 0.99 * layer),
+        new THREE.Vector3(nx * 1.03 * layer + wave, -0.15, nz * 0.98 * layer)
+      ], 0.020, 0.16, 10);
     }
 
-    // सामने माथे की घुमावदार लटें
+    // सामने माथे की घुमावदार लटें (ऊपर उठाई गईं)
     if (hs === "boy1950") {
       for (let i = -4; i <= 4; i++) {
         const px = i * 0.028;
         addRopeStrand([
-          new THREE.Vector3(px * 0.6, 0.24, -0.02),
-          new THREE.Vector3(px, 0.32, 0.11),
-          new THREE.Vector3(px * 1.08, 0.28, 0.23),
-          new THREE.Vector3(px * 0.92, 0.19, 0.21)
+          new THREE.Vector3(px * 0.6, 0.27, -0.02),
+          new THREE.Vector3(px, 0.35, 0.11),
+          new THREE.Vector3(px * 1.08, 0.31, 0.23),
+          new THREE.Vector3(px * 0.92, 0.23, 0.21)
         ], 0.018, 0.16, 12);
       }
     } else if (hs === "boy1990") {
@@ -1591,10 +1696,10 @@ function rebuildPersonMesh(entity) {
         for (let k = 0; k < 5; k++) {
           const off = k * 0.024;
           addRopeStrand([
-            new THREE.Vector3(side * 0.01, 0.25, 0.06 + k * 0.022),
-            new THREE.Vector3(side * (0.12 + off), 0.21, 0.18),
-            new THREE.Vector3(side * (0.19 + off), 0.13, 0.17),
-            new THREE.Vector3(side * (0.17 + off), 0.07, 0.14)
+            new THREE.Vector3(side * 0.01, 0.28, 0.06 + k * 0.022),
+            new THREE.Vector3(side * (0.12 + off), 0.245, 0.18),
+            new THREE.Vector3(side * (0.19 + off), 0.165, 0.17),
+            new THREE.Vector3(side * (0.17 + off), 0.11, 0.14)
           ], 0.016, 0.10, 12);
         }
       });
@@ -1602,15 +1707,15 @@ function rebuildPersonMesh(entity) {
       for (let i = -4; i <= 4; i++) {
         const zOff = i * 0.028;
         addRopeStrand([
-          new THREE.Vector3(-0.11, 0.24, zOff),
-          new THREE.Vector3(0.05, 0.26, zOff + 0.02),
-          new THREE.Vector3(0.19, 0.19, zOff + 0.03),
-          new THREE.Vector3(0.22, 0.10, zOff + 0.01)
+          new THREE.Vector3(-0.11, 0.26, zOff),
+          new THREE.Vector3(0.05, 0.28, zOff + 0.02),
+          new THREE.Vector3(0.19, 0.21, zOff + 0.03),
+          new THREE.Vector3(0.22, 0.13, zOff + 0.01)
         ], 0.016, 0.14, 10);
       }
     } else {
       const frontCount = 11;
-      const frontDrop = (hs === "boy1960") ? 0.10 : (isBoy ? 0.135 : 0.125);
+      const frontDrop = (hs === "boy1960") ? 0.13 : (isBoy ? 0.165 : 0.155);
       for (let i = 0; i < frontCount; i++) {
         const frac = (i / (frontCount - 1)) - 0.5;
         const ang = frac * Math.PI * 0.88;
@@ -1618,8 +1723,8 @@ function rebuildPersonMesh(entity) {
         const fz = Math.cos(ang) * baseR;
         const curlX = Math.sin(i * 1.4) * 0.016 + 0.012;
         addRopeStrand([
-          new THREE.Vector3(fx * 0.45, 0.245, 0.02),
-          new THREE.Vector3(fx * 0.94, 0.195, fz * 0.96),
+          new THREE.Vector3(fx * 0.45, 0.265, 0.02),
+          new THREE.Vector3(fx * 0.94, 0.22, fz * 0.96),
           new THREE.Vector3(fx * 0.98 + curlX, frontDrop, fz * 0.95)
         ], 0.016, 0.12, 10);
       }
@@ -1627,44 +1732,48 @@ function rebuildPersonMesh(entity) {
 
     if (hs === "ponytail" || hs === "girl1960" || hs === "girl1990") {
       const hairTie = new THREE.Mesh(
-        new THREE.TorusGeometry(0.044, 0.013, 8, 16),
+        new THREE.TorusGeometry(0.048, 0.014, 8, 16),
         new THREE.MeshStandardMaterial({ color: 0xf43f5e })
       );
       hairTie.position.set(0, 0.07, -0.24);
       hairTie.rotation.x = 0.4;
       hairGroup.add(hairTie);
 
-      for (let i = 0; i < 16; i++) {
-        const a = (i / 16) * Math.PI * 2;
-        const rx = Math.cos(a) * 0.045;
-        const rz = Math.sin(a) * 0.045;
-        const wave = Math.sin(i * 2.1) * 0.022;
+      // ✅ पोनीटेल को ज़्यादा घना किया (16 से 26)
+      for (let i = 0; i < 26; i++) {
+        const a = (i / 26) * Math.PI * 2;
+        const rx = Math.cos(a) * 0.052;
+        const rz = Math.sin(a) * 0.052;
+        const wave = Math.sin(i * 2.1) * 0.024;
         addRopeStrand([
           new THREE.Vector3(0, 0.07, -0.24),
           new THREE.Vector3(rx * 1.3 + wave, -0.06, -0.32 + rz),
           new THREE.Vector3(rx * 1.6 - wave, -0.24, -0.34 + rz),
           new THREE.Vector3(rx * 1.1 + wave, -0.44, -0.29 + rz)
-        ], 0.016, 0.10, 14);
+        ], 0.019, 0.12, 14);
       }
     } else if (hs === "long" || hs === "girl1930" || hs === "girl1950" || hs === "girl1970") {
-      const longCount = 22;
+      // ✅ लंबे पीछे के बालों को घना किया (22 से 36)
+      const longCount = 36;
       const endY = (hs === "girl1930") ? -0.28 : -0.48;
       for (let i = 0; i < longCount; i++) {
         const frac = (i / (longCount - 1)) - 0.5;
-        const ang = frac * Math.PI * 1.25;
+        const ang = frac * Math.PI * 1.30;
         const lx = Math.sin(ang) * baseR;
         const lz = -Math.cos(ang) * baseR;
-        const waveX = Math.sin(i * 1.7) * 0.028;
-        const waveZ = Math.cos(i * 1.7) * 0.022;
+        const waveX = Math.sin(i * 1.7) * 0.026;
+        const waveZ = Math.cos(i * 1.7) * 0.020;
+        const depthLayer = (i % 2 === 0) ? 1.0 : 0.94;
         addRopeStrand([
           new THREE.Vector3(lx * 0.55, 0.21, lz * 0.55),
-          new THREE.Vector3(lx * 1.02, 0.04, lz * 1.02),
-          new THREE.Vector3(lx * 1.06 + waveX, -0.18, lz * 1.04 + waveZ),
-          new THREE.Vector3(lx * 1.02 - waveX, endY, lz * 0.98 - waveZ)
-        ], 0.017, 0.12, 16);
+          new THREE.Vector3(lx * 1.02 * depthLayer, 0.04, lz * 1.02 * depthLayer),
+          new THREE.Vector3(lx * 1.06 * depthLayer + waveX, -0.18, lz * 1.04 * depthLayer + waveZ),
+          new THREE.Vector3(lx * 1.02 * depthLayer - waveX, endY, lz * 0.98 * depthLayer - waveZ)
+        ], 0.020, 0.14, 16);
       }
     } else if (hs === "curly") {
-      const curlCount = 28;
+      // ✅ घुंघराले बाल भी घने किए (28 से 38)
+      const curlCount = 38;
       for (let i = 0; i < curlCount; i++) {
         const ang = (i / curlCount) * Math.PI * 1.65 + Math.PI * 0.68;
         const dx = Math.sin(ang) * baseR;
@@ -1676,11 +1785,12 @@ function rebuildPersonMesh(entity) {
           new THREE.Vector3(dx * 1.12 - dz * 0.14 * dir, 0.00, dz * 1.12 + dx * 0.14 * dir),
           new THREE.Vector3(dx * 1.08 + dz * 0.12 * dir, -0.12, dz * 1.08 - dx * 0.12 * dir),
           new THREE.Vector3(dx * 1.00, -0.22, dz * 1.00)
-        ], 0.017, 0.22, 14);
+        ], 0.019, 0.22, 14);
       }
     } else if (hs === "boy1970") {
-      for (let i = 0; i < 18; i++) {
-        const frac = (i / 17) - 0.5;
+      // ✅ पीछे के बालों को घना किया (18 से 28)
+      for (let i = 0; i < 28; i++) {
+        const frac = (i / 27) - 0.5;
         const ang = frac * Math.PI * 1.35;
         const bx = Math.sin(ang) * baseR;
         const bz = -Math.cos(ang) * baseR;
@@ -1689,7 +1799,7 @@ function rebuildPersonMesh(entity) {
           new THREE.Vector3(bx * 0.5, 0.22, bz * 0.5),
           new THREE.Vector3(bx * 1.04, 0.02, bz * 1.04),
           new THREE.Vector3(bx * 1.10 + flip, -0.22, bz * 1.06)
-        ], 0.017, 0.14, 12);
+        ], 0.020, 0.16, 12);
       }
     } else if (hs.startsWith("boy19") || isBoy) {
       [-0.08, -0.04, 0, 0.04, 0.08].forEach((sx, i) => {
@@ -1697,19 +1807,19 @@ function rebuildPersonMesh(entity) {
           new THREE.Vector3(sx * 0.8, 0.24, -0.04),
           new THREE.Vector3(sx * 1.1, 0.295, 0.03 - (i % 2) * 0.02),
           new THREE.Vector3(sx * 1.3 + 0.015, 0.26, 0.10)
-        ], 0.017, 0.14, 10);
+        ], 0.018, 0.14, 10);
       });
     }
   }
-
-  // 👁️ बड़ी और चमकदार कार्टून आँखें
+  
+        // 👁️ ✅ शरीर और छोटे चेहरे के अनुपात वाली आँखें
   entity.parts.eyelids = [];
   entity.parts.eyePupils = [];
-  const eyeScale = 1.42;
+  const eyeScale = 0.96; // 1.42 से घटाकर 0.96 किया
 
-  [-0.102, 0.102].forEach(ex => {
+  [-0.070, 0.070].forEach(ex => {
     const eyeSocket = new THREE.Group();
-    eyeSocket.position.set(ex, 0.035, headR - 0.038);
+    eyeSocket.position.set(ex, 0.024, headR - 0.026);
     eyeSocket.scale.setScalar(eyeScale);
     headGroup.add(eyeSocket);
 
@@ -1746,39 +1856,44 @@ function rebuildPersonMesh(entity) {
     pupilGroup.add(iris, pupil, glint);
     entity.parts.eyePupils.push(pupilGroup);
 
-    const upperLidPivot = new THREE.Group();
+const upperLidPivot = new THREE.Group();
     const upperLid = new THREE.Mesh(
-      new THREE.SphereGeometry(0.0415, 16, 12, 0, Math.PI * 2, 0, Math.PI * 0.34),
+      new THREE.SphereGeometry(0.042, 16, 12, 0, Math.PI * 2, 0, Math.PI * 0.52), // 0.34 -> 0.52 (आधा गोला)
       skinMat
     );
-    upperLid.scale.set(1.08, 1.14, 0.74);
+    upperLid.scale.set(1.08, 1.14, 0.78);
     upperLidPivot.add(upperLid);
-    upperLidPivot.rotation.x = -1.42;
+    upperLidPivot.rotation.x = -1.62;
+    upperLidPivot.userData.openRot = -1.62;
     eyeSocket.add(upperLidPivot);
 
     const lowerLidPivot = new THREE.Group();
     const lowerLid = new THREE.Mesh(
-      new THREE.SphereGeometry(0.041, 16, 10, 0, Math.PI * 2, Math.PI * 0.66, Math.PI * 0.34),
+      new THREE.SphereGeometry(0.0415, 16, 10, 0, Math.PI * 2, Math.PI * 0.48, Math.PI * 0.52), // 0.34 -> 0.52
       skinMat
     );
-    lowerLid.scale.set(1.08, 1.14, 0.74);
+    lowerLid.scale.set(1.08, 1.14, 0.78);
     lowerLidPivot.add(lowerLid);
-    lowerLidPivot.rotation.x = 1.42;
+    lowerLidPivot.rotation.x = 1.62;
+    lowerLidPivot.userData.openRot = 1.62;
     eyeSocket.add(lowerLidPivot);
-
+    
     entity.parts.eyelids.push({ upper: upperLidPivot, lower: lowerLidPivot });
   });
 
-  // भौहें और मुँह
+   // ✅ आँखों के बिल्कुल ठीक ऊपर हल्का गैप देने के लिए (0.044 -> 0.068)
   const browMat = new THREE.MeshStandardMaterial({ color: hairHex, roughness: 0.8 });
-  const browL = new THREE.Mesh(new THREE.BoxGeometry(0.115, 0.020, 0.026), browMat);
-  browL.position.set(-0.104, 0.125, headR - 0.032);
-  const browR = browL.clone(); browR.position.x = 0.104;
-  entity.parts.browL = browL; entity.parts.browR = browR;
-
+  const browL = new THREE.Mesh(new THREE.BoxGeometry(0.078, 0.014, 0.018), browMat);
+  browL.position.set(-0.071, 0.088, headR - 0.020);
+  const browR = browL.clone();
+  browR.position.x = 0.071;
+  entity.parts.browL = browL;
+  entity.parts.browR = browR;
+  
   const mouthGroup = new THREE.Group();
-  mouthGroup.position.set(0, -0.115, headR - 0.032);
-  mouthGroup.scale.setScalar(1.18);
+  // ✅ z को -0.022 से बढ़ाकर -0.014 किया ताकि पूरा मुँह चेहरे की सतह से हल्का बाहर साफ़ रहे
+  mouthGroup.position.set(0, -0.079, headR - 0.014);
+  mouthGroup.scale.setScalar(0.81);
   entity.parts.mouth = mouthGroup;
 
   const lipMat = new THREE.MeshPhysicalMaterial({
@@ -1790,21 +1905,23 @@ function rebuildPersonMesh(entity) {
   const teethMat = new THREE.MeshPhysicalMaterial({ color: 0xf8fafc, roughness: 0.18, clearcoat: 0.8 });
   const tongueMat = new THREE.MeshStandardMaterial({ color: 0xf43f5e, roughness: 0.45 });
 
-  const innerMouth = new THREE.Mesh(new THREE.SphereGeometry(0.044, 16, 14), innerMouthMat);
-  innerMouth.scale.set(1.18, 0.65, 0.45);
-  innerMouth.position.set(0, 0, -0.004);
+const innerMouth = new THREE.Mesh(new THREE.SphereGeometry(0.044, 16, 14), innerMouthMat);
+  innerMouth.scale.set(1.16, 0.62, 0.42);
+  // ✅ y को 0 से बढ़ाकर 0.008 (ऊपर) और z को -0.008 से हल्का अंदर (-0.010) किया
+  innerMouth.position.set(0, 0.0011, -0.010);
   innerMouth.visible = false;
   entity.parts.innerMouth = innerMouth;
   mouthGroup.add(innerMouth);
 
+  // ✅ ऊपरी होंठ का पिवट आगे किया (z: 0.005 -> 0.012) ताकि घूमने पर चेहरे में न धंसे
   const upperLipPivot = new THREE.Group();
-  upperLipPivot.position.set(0, 0.001, 0.005);
+  upperLipPivot.position.set(0, 0.001, 0.012);
   const upperLip = new THREE.Mesh(new THREE.TorusGeometry(0.046, 0.012, 10, 20, Math.PI), lipMat);
   upperLip.scale.set(1.15, 0.36, 0.90);
-  upperLip.position.set(0, -0.003, 0.008);
+  upperLip.position.set(0, -0.003, 0.010); // ✅ z: 0.008 -> 0.010 (चेहरे से बाहर उभरा हुआ)
   const upperTeeth = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.036, 0.013, 16, 1, false, -Math.PI * 0.42, Math.PI * 0.84), teethMat);
   upperTeeth.scale.set(1.12, 1, 0.72);
-  upperTeeth.position.set(0, -0.006, -0.003);
+  upperTeeth.position.set(0, -0.006, 0.001);
   upperTeeth.visible = false;
   entity.parts.upperTeeth = upperTeeth;
   upperLipPivot.add(upperLip, upperTeeth);
@@ -1812,19 +1929,19 @@ function rebuildPersonMesh(entity) {
   mouthGroup.add(upperLipPivot);
 
   const lowerJawPivot = new THREE.Group();
-  lowerJawPivot.position.set(0, 0.003, -0.008);
+  lowerJawPivot.position.set(0, 0.003, -0.004);
   const lowerLip = new THREE.Mesh(new THREE.TorusGeometry(0.045, 0.013, 10, 20, Math.PI), lipMat);
   lowerLip.rotation.z = Math.PI;
   lowerLip.scale.set(1.12, 0.40, 0.90);
-  lowerLip.position.set(0, 0.003, 0.021);
+  lowerLip.position.set(0, 0.003, 0.022);
   const lowerTeeth = new THREE.Mesh(new THREE.CylinderGeometry(0.033, 0.033, 0.011, 16, 1, false, -Math.PI * 0.40, Math.PI * 0.80), teethMat);
   lowerTeeth.scale.set(1.08, 1, 0.70);
-  lowerTeeth.position.set(0, 0.003, 0.009);
+  lowerTeeth.position.set(0, 0.003, 0.010);
   lowerTeeth.visible = false;
   entity.parts.lowerTeeth = lowerTeeth;
   const tongue = new THREE.Mesh(new THREE.SphereGeometry(0.026, 14, 12), tongueMat);
   tongue.scale.set(1.05, 0.36, 1.35);
-  tongue.position.set(0, 0.004, 0.006);
+  tongue.position.set(0, 0.004, 0.008);
   tongue.visible = false;
   entity.parts.tongue = tongue;
   lowerJawPivot.add(lowerLip, lowerTeeth, tongue);
@@ -1832,16 +1949,16 @@ function rebuildPersonMesh(entity) {
   mouthGroup.add(lowerJawPivot);
 
   headGroup.add(browL, browR, mouthGroup);
-
-  // Tears
+  
+  // Tears (छोटे चेहरे पर सेट)
   const tearMat = new THREE.MeshPhysicalMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.35, transparent: true, opacity: 0.85, roughness: 0.1, clearcoat: 1.0 });
-  const tearL = new THREE.Mesh(new THREE.SphereGeometry(0.022, 10, 10), tearMat);
-  tearL.scale.set(0.8, 1.4, 0.8); tearL.position.set(-0.105, -0.02, headR - 0.018); tearL.visible = false;
-  const tearR = tearL.clone(); tearR.position.x = 0.105; tearR.visible = false;
+  const tearL = new THREE.Mesh(new THREE.SphereGeometry(0.015, 10, 10), tearMat);
+  tearL.scale.set(0.8, 1.4, 0.8); tearL.position.set(-0.072, -0.014, headR - 0.012); tearL.visible = false;
+  const tearR = tearL.clone(); tearR.position.x = 0.072; tearR.visible = false;
   entity.parts.tearL = tearL; entity.parts.tearR = tearR;
   headGroup.add(tearL, tearR);
 
-// 4. पूरे हाथ, कलाई से जुड़ी गोलाईदार चपटी हथेली, 2-जॉइंट उंगलियाँ और नाखून
+  // 4. पूरे हाथ, कलाई से जुड़ी गोलाईदार चपटी हथेली, 2-जॉइंट उंगलियाँ और नाखून
   const nailMat = new THREE.MeshStandardMaterial({
     color: 0xfde8df,
     roughness: 0.25,
@@ -1874,7 +1991,6 @@ function rebuildPersonMesh(entity) {
     const elbowJoint = new THREE.Mesh(new THREE.SphereGeometry(0.052 * armW, 16, 16), skinMat);
     elbow.add(elbowJoint);
 
-    // बाजू का निचला सिरा (कलाई पर थोड़ा सा मोटा किया ताकि हथेली से सही मैच हो)
     const forePts = [
       new THREE.Vector2(0.039 * armW, -0.26),
       new THREE.Vector2(0.050 * armW, -0.14),
@@ -1887,26 +2003,23 @@ function rebuildPersonMesh(entity) {
     const handGroup = new THREE.Group();
     handGroup.position.y = -0.255;
 
-    // 🖐️ 1. कलाई का जोड़ (थोड़ा मोटा और गोलाईदार ताकि बाजू और हथेली के बीच गैप या कोना न दिखे)
     const wristJoint = new THREE.Mesh(new THREE.SphereGeometry(0.041 * armW, 16, 16), skinMat);
     wristJoint.scale.set(0.82, 0.95, 1.05);
     wristJoint.position.y = -0.005;
     handGroup.add(wristJoint);
 
-    // 🖐️ 2. गोलाई वाला चपटा पंजा (चौकोर बॉक्स की जगह स्मूद चपटा अंडाकार)
-    const palm = new THREE.Mesh(new THREE.SphereGeometry(0.056 * armW, 20, 18), skinMat);
-    palm.scale.set(0.36, 1.08, 1.06); // X में चपटा, Y और Z में गोलाई लिए हुए
+    const palm = new THREE.Mesh(new THREE.SphereGeometry(0.058 * armW, 20, 18), skinMat);
+    palm.scale.set(0.38, 1.08, 1.10);
     palm.position.y = -0.044;
     palm.castShadow = true;
     handGroup.add(palm);
 
-    // 👍 3. अंगूठा (2 जोड़ों से मुड़ने वाला + नाखून)
     const thumbPivot = new THREE.Group();
-    thumbPivot.position.set(sign * -0.010 * armW, -0.034, 0.058 * armW);
+    thumbPivot.position.set(sign * -0.010 * armW, -0.034, 0.060 * armW);
     thumbPivot.rotation.set(-0.62, 0, sign * -0.25);
 
     const thumbSeg1 = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.0115 * armW, 0.0135 * armW, 0.042, 10),
+      new THREE.CylinderGeometry(0.0140 * armW, 0.0165 * armW, 0.042, 12),
       skinMat
     );
     thumbSeg1.position.y = -0.021;
@@ -1916,30 +2029,29 @@ function rebuildPersonMesh(entity) {
     thumbMidPivot.position.y = -0.042;
 
     const thumbSeg2 = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.0095 * armW, 0.0112 * armW, 0.036, 10),
+      new THREE.CylinderGeometry(0.0118 * armW, 0.0138 * armW, 0.036, 12),
       skinMat
     );
     thumbSeg2.position.y = -0.018;
 
-    const thumbTip = new THREE.Mesh(new THREE.SphereGeometry(0.0095 * armW, 10, 10), skinMat);
+    const thumbTip = new THREE.Mesh(new THREE.SphereGeometry(0.0118 * armW, 12, 10), skinMat);
     thumbTip.position.y = -0.036;
 
     const thumbNail = new THREE.Mesh(
-      new THREE.BoxGeometry(0.0035 * armW, 0.013, 0.011 * armW),
+      new THREE.BoxGeometry(0.0040 * armW, 0.013, 0.0135 * armW),
       nailMat
     );
-    thumbNail.position.set(sign * 0.0085 * armW, -0.029, 0);
+    thumbNail.position.set(sign * 0.0105 * armW, -0.029, 0);
 
     thumbMidPivot.add(thumbSeg2, thumbTip, thumbNail);
     thumbPivot.add(thumbMidPivot);
     handGroup.add(thumbPivot);
 
-    // 🖐️ 4. चारों लंबी और मोटी उंगलियाँ (गोलाईदार हथेली के किनारे के अनुसार सेट)
     const fingerSpecs = [
-      { z:  0.040, yOff: -0.084, len1: 0.052, len2: 0.046, rBase: 0.0108, rMid: 0.0096, rTip: 0.0084, spreadX:  0.06 }, // तर्जनी
-      { z:  0.014, yOff: -0.090, len1: 0.060, len2: 0.052, rBase: 0.0114, rMid: 0.0102, rTip: 0.0088, spreadX:  0.02 }, // मध्यमा
-      { z: -0.014, yOff: -0.088, len1: 0.055, len2: 0.048, rBase: 0.0108, rMid: 0.0096, rTip: 0.0084, spreadX: -0.02 }, // अनामिका
-      { z: -0.040, yOff: -0.080, len1: 0.045, len2: 0.038, rBase: 0.0095, rMid: 0.0084, rTip: 0.0074, spreadX: -0.07 }  // कनिष्ठा
+      { z:  0.042, yOff: -0.084, len1: 0.052, len2: 0.046, rBase: 0.0132, rMid: 0.0118, rTip: 0.0104, spreadX:  0.06 },
+      { z:  0.015, yOff: -0.090, len1: 0.060, len2: 0.052, rBase: 0.0140, rMid: 0.0126, rTip: 0.0110, spreadX:  0.02 },
+      { z: -0.015, yOff: -0.088, len1: 0.055, len2: 0.048, rBase: 0.0132, rMid: 0.0118, rTip: 0.0104, spreadX: -0.02 },
+      { z: -0.042, yOff: -0.080, len1: 0.045, len2: 0.038, rBase: 0.0116, rMid: 0.0104, rTip: 0.0092, spreadX: -0.07 }
     ];
 
     const fingerList = [];
@@ -1951,33 +2063,33 @@ function rebuildPersonMesh(entity) {
       fPivot.rotation.set(f.spreadX, 0, sign * -0.10);
 
       const seg1 = new THREE.Mesh(
-        new THREE.CylinderGeometry(f.rMid * armW, f.rBase * armW, f.len1, 10),
+        new THREE.CylinderGeometry(f.rMid * armW, f.rBase * armW, f.len1, 12),
         skinMat
       );
       seg1.position.y = -f.len1 / 2;
       seg1.castShadow = true;
 
-      const knuckle = new THREE.Mesh(new THREE.SphereGeometry(f.rMid * armW, 10, 10), skinMat);
+      const knuckle = new THREE.Mesh(new THREE.SphereGeometry(f.rMid * armW, 12, 10), skinMat);
       knuckle.position.y = -f.len1;
 
       const midPivot = new THREE.Group();
       midPivot.position.y = -f.len1;
 
       const seg2 = new THREE.Mesh(
-        new THREE.CylinderGeometry(f.rTip * armW, f.rMid * armW, f.len2, 10),
+        new THREE.CylinderGeometry(f.rTip * armW, f.rMid * armW, f.len2, 12),
         skinMat
       );
       seg2.position.y = -f.len2 / 2;
       seg2.castShadow = true;
 
-      const tip = new THREE.Mesh(new THREE.SphereGeometry(f.rTip * armW, 10, 10), skinMat);
+      const tip = new THREE.Mesh(new THREE.SphereGeometry(f.rTip * armW, 12, 10), skinMat);
       tip.position.y = -f.len2;
 
       const nail = new THREE.Mesh(
-        new THREE.BoxGeometry(0.0035 * armW, f.len2 * 0.40, f.rTip * 1.45 * armW),
+        new THREE.BoxGeometry(0.0040 * armW, f.len2 * 0.40, f.rTip * 1.48 * armW),
         nailMat
       );
-      nail.position.set(sign * (f.rTip * 0.85 * armW), -f.len2 * 0.78, 0);
+      nail.position.set(sign * (f.rTip * 0.86 * armW), -f.len2 * 0.78, 0);
 
       midPivot.add(seg2, tip, nail);
       fPivot.add(seg1, knuckle, midPivot);
@@ -1998,16 +2110,15 @@ function rebuildPersonMesh(entity) {
     entity.parts["fingersMid" + side] = fingerMidList;
   }
   buildArm("L"); buildArm("R");
-  
 
-  // अगर हाथ में पहले से कोई चीज़ है तो उंगलियां मुड़ी रहें
   const holdL = Boolean((data.leftProp && data.leftProp !== "none") || (data.leftWeapon && data.leftWeapon !== "none"));
   const holdR = Boolean((data.rightProp && data.rightProp !== "none") || (data.rightWeapon && data.rightWeapon !== "none"));
   if (typeof applyHandGrip === "function") {
     applyHandGrip(entity, "L", holdL);
     applyHandGrip(entity, "R", holdR);
   }
-  // 5. पूरे पैर और अलग-अलग स्पष्ट उँगलियाँ (Bare Foot with Separated Toes)
+
+  // 5. पूरे पैर और मोटी, साफ़ दिखने वाली उँगलियाँ
   function buildLeg(side) {
     const sign = side === "L" ? -1 : 1;
     const hip = new THREE.Group();
@@ -2041,31 +2152,37 @@ function rebuildPersonMesh(entity) {
 
     const footGroup = new THREE.Group();
     footGroup.position.set(0, -0.355, 0.025);
+
     const footBase = new THREE.Mesh(new THREE.SphereGeometry(0.076, 18, 14), skinMat);
-    footBase.scale.set(0.88, 0.44, 1.32); // पंजे को थोड़ा छोटा रखा ताकि उँगलियाँ स्पष्ट बाहर दिखें
+    footBase.scale.set(0.96, 0.34, 1.38);
+    footBase.position.y = -0.008;
     footGroup.add(footBase);
 
-    // पैर की 5 अलग-अलग उँगलियाँ (अंगूठा अंदर की तरफ बड़ा + 4 उँगलियाँ साफ़ गैप के साथ)
+    const heel = new THREE.Mesh(new THREE.SphereGeometry(0.048, 14, 12), skinMat);
+    heel.scale.set(0.90, 0.56, 1.05);
+    heel.position.set(0, -0.012, -0.055);
+    footGroup.add(heel);
+
     const toeSpecs = [
-      { idx: -2, r: 0.0135, len: 0.032, z: 0.106 }, // बड़ा अंगूठा / छोटी उंगली (side के अनुसार)
-      { idx: -1, r: 0.0092, len: 0.028, z: 0.104 },
-      { idx:  0, r: 0.0088, len: 0.025, z: 0.101 },
-      { idx:  1, r: 0.0082, len: 0.022, z: 0.097 },
-      { idx:  2, r: 0.0075, len: 0.018, z: 0.092 }
+      { idx: -2 },
+      { idx: -1 },
+      { idx:  0 },
+      { idx:  1 },
+      { idx:  2 }
     ];
 
     toeSpecs.forEach(ts => {
       const isBigToe = (ts.idx === -2 * sign);
-      const radius = isBigToe ? 0.0135 : (0.0092 - Math.abs(ts.idx) * 0.0005);
-      const length = isBigToe ? 0.032 : (0.027 - Math.abs(ts.idx) * 0.0025);
-      const xPos   = ts.idx * 0.0175; // 0.013 से बढ़ाकर 0.0175 किया ताकि बीच में साफ़ गैप रहे
+      const radius = isBigToe ? 0.0175 : (0.0125 - Math.abs(ts.idx) * 0.0007);
+      const length = isBigToe ? 0.036  : (0.030  - Math.abs(ts.idx) * 0.0022);
+      const xPos   = ts.idx * 0.0195;
 
-      const toeShaft = new THREE.Mesh(new THREE.CylinderGeometry(radius * 0.85, radius, length, 10), skinMat);
+      const toeShaft = new THREE.Mesh(new THREE.CylinderGeometry(radius * 0.88, radius, length, 12), skinMat);
       toeShaft.rotation.x = Math.PI / 2;
-      toeShaft.position.set(xPos, -0.014, 0.092 + length * 0.5);
+      toeShaft.position.set(xPos, -0.015, 0.090 + length * 0.5);
 
-      const toeTip = new THREE.Mesh(new THREE.SphereGeometry(radius * 0.88, 10, 10), skinMat);
-      toeTip.position.set(xPos, -0.014, 0.092 + length);
+      const toeTip = new THREE.Mesh(new THREE.SphereGeometry(radius * 0.90, 12, 10), skinMat);
+      toeTip.position.set(xPos, -0.015, 0.090 + length);
 
       footGroup.add(toeShaft, toeTip);
     });
@@ -2077,6 +2194,7 @@ function rebuildPersonMesh(entity) {
   }
   buildLeg("L"); buildLeg("R");
   
+
   // 6. Demon / Ghost / Witch Role Styling (नीचे मोटे व ऊपर तीखे सींग + बगल-ऊपर मुड़े हुए लंबे दाँत)
   const isDemon = (data.role === "demon" || data.role === "danav" || data.role === "rakshasa");
   if (isDemon) {
@@ -3013,6 +3131,7 @@ function create3DPerson(gender = "boy", customData = null) {
   return entity;
 }
 // === PART 2 END ===
+
 // === PART 3 START ===
 function create3DAnimal(type, customData = null) {
   saveUndoState();
@@ -3116,8 +3235,8 @@ function create3DAnimal(type, customData = null) {
       entity.parts.hoodMark = hoodMark;
       headPivot.add(hoodMark);
     }
-
-  // B. INSECTS (तितली व मधुमक्खी)
+  
+    // B. INSECTS (तितली व मधुमक्खी)
   } else if (type === "butterfly" || type === "bee") {
     const isBee = type === "bee";
     const bodyMat = new THREE.MeshStandardMaterial({ color: hex, bumpMap: getProceduralTexture("fur", hex), bumpScale: 0.02, roughness: 0.45 });
@@ -3567,179 +3686,330 @@ function create3DAnimal(type, customData = null) {
     entity.parts.head = head;
     bodyRoot.add(body, head, wingPivotL, wingPivotR);
 
-  // D. AQUATIC (जलचर: मछली, डॉल्फ़िन, शार्क, व्हेल, केकड़ा, सर्पाकार ऑक्टोपस, मगरमच्छ, मेंढक)
-  } else if (["fish", "dolphin", "shark", "whale", "octopus", "crab", "crocodile", "frog"].includes(type)) {
-    const scaleTex = getProceduralTexture("scales", hex);
+// D. AQUATIC (जलचर: मछली, डॉल्फ़िन, शार्क, व्हेल, केकड़ा, सर्पाकार ऑक्टोपस, मगरमच्छ, मेंढक)
+  } else if (["fish", "dolphin", "shark", "whale", "octopus", "crab", "crocodile", "croc", "alligator", "frog"].includes(String(type || "").toLowerCase().trim())) {
+    const tLow = String(type || "").toLowerCase().trim();
+    console.log("AQUATIC BUILD:", tLow);
+
+    let scaleTex = null;
+    try {
+      if (typeof getProceduralTexture === "function") {
+        scaleTex = getProceduralTexture("scales", hex);
+      }
+    } catch (err) {
+      console.warn("Texture error skipped:", err);
+      scaleTex = null;
+    }
+
     const aqMat = new THREE.MeshPhysicalMaterial({
-      color: hex,
-      map: ["fish", "shark", "crocodile"].includes(type) ? scaleTex : null,
-      bumpMap: scaleTex,
-      bumpScale: type === "crocodile" ? 0.05 : 0.025,
-      roughness: type === "crocodile" ? 0.46 : (type === "frog" ? 0.22 : 0.16),
-      metalness: type === "crocodile" ? 0.08 : 0.12,
-      clearcoat: type === "crocodile" ? 0.35 : 0.90,
+      color: hex || 0x22c55e,
+      map: (scaleTex && ["fish", "shark", "crocodile", "croc"].includes(tLow)) ? scaleTex : null,
+      bumpMap: scaleTex || null,
+      bumpScale: tLow.includes("croc") ? 0.05 : 0.025,
+      roughness: tLow.includes("croc") ? 0.46 : (tLow === "frog" ? 0.22 : 0.16),
+      metalness: tLow.includes("croc") ? 0.08 : 0.12,
+      clearcoat: tLow.includes("croc") ? 0.35 : 0.90,
       clearcoatRoughness: 0.12
     });
 
-    if (type === "octopus") {
-      // 🐙 ऑक्टोपस: गोल गुंबद जैसा सिर, 8 लंबे सर्प जैसे लहराते पैर + सक्शन कप्स
-      const suckerMat = new THREE.MeshStandardMaterial({ color: 0xf3e8ff, roughness: 0.35 });
+    if (tLow === "octopus") {
+        // 🐙 ऑक्टोपस (सुरक्षित और तुरंत दिखने वाला वर्ज़न)
+      const suckerMat = new THREE.MeshStandardMaterial({ color: 0xfce7f3, roughness: 0.35 });
 
-      const head = new THREE.Mesh(new THREE.SphereGeometry(0.36, 28, 28), aqMat);
-      head.scale.set(0.96, 1.42, 0.96);
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.36, 24, 24), aqMat);
+      head.scale.set(0.96, 1.38, 0.96);
       head.position.y = 0.80;
       head.castShadow = true;
-      addRealisticEyes(head, 0.18, -0.08, 0.30, 0.058, 0xfacc15);
+      addRealisticEyes(head, 0.18, -0.04, 0.30, 0.058, 0xfacc15);
       bodyRoot.add(head);
+      entity.parts.head = head;
 
-      // सिर के नीचे कॉलर (Mantle Rim)
-      const collar = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.055, 12, 24), aqMat);
-      collar.rotation.x = Math.PI / 2;
-      collar.position.y = 0.45;
-      bodyRoot.add(collar);
+      // नाक व मुँह सीधे सिर से जोड़ें
+      const octNose = new THREE.Mesh(new THREE.SphereGeometry(0.048, 10, 10), aqMat);
+      octNose.position.set(0, -0.13, 0.33);
+      head.add(octNose);
+
+      const octMouth = new THREE.Mesh(new THREE.TorusGeometry(0.05, 0.015, 8, 16), suckerMat);
+      octMouth.position.set(0, -0.24, 0.28);
+      head.add(octMouth);
+      entity.parts.lowerJaw = octMouth;
 
       entity.parts.legs = [];
+      entity.parts.tentacles = [];
       for (let i = 0; i < 8; i++) {
         const ang = (i / 8) * Math.PI * 2;
         const armGrp = new THREE.Group();
-        armGrp.position.set(Math.cos(ang) * 0.23, 0.44, Math.sin(ang) * 0.23);
+        armGrp.position.set(Math.cos(ang) * 0.22, 0.44, Math.sin(ang) * 0.22);
         armGrp.rotation.y = -ang;
-
-        // लंबा, लहराता हुआ साँप जैसा S-कर्व
-        const curve = new THREE.CatmullRomCurve3([
-          new THREE.Vector3(0.00,  0.00,  0.00),
-          new THREE.Vector3(0.24, -0.22,  0.08),
-          new THREE.Vector3(0.52, -0.38, -0.09),
-          new THREE.Vector3(0.84, -0.28,  0.10),
-          new THREE.Vector3(1.18, -0.42, -0.05)
-        ]);
-        const tentacleGeo = new THREE.TubeGeometry(curve, 28, 0.048, 12, false);
-
-        // सिरे की तरफ़ साँप की पूँछ जैसा पतला करना
-        const posAttr = tentacleGeo.attributes.position;
-        for (let v = 0; v < posAttr.count; v++) {
-          const vx = posAttr.getX(v);
-          const tRatio = Math.max(0, Math.min(1, vx / 1.18));
-          const taper = 1.0 - tRatio * 0.82;
-          const centerPt = curve.getPointAt(tRatio);
-          posAttr.setY(v, centerPt.y + (posAttr.getY(v) - centerPt.y) * taper);
-          posAttr.setZ(v, centerPt.z + (posAttr.getZ(v) - centerPt.z) * taper);
-        }
-        tentacleGeo.computeVertexNormals();
-
-        const tentacle = new THREE.Mesh(tentacleGeo, aqMat);
-        tentacle.castShadow = true;
-        armGrp.add(tentacle);
-
-        // भुजा के नीचे सक्शन कप्स (Suction Cups)
-        for (let s = 0.12; s <= 0.85; s += 0.14) {
-          const pt = curve.getPointAt(s);
-          const cup = new THREE.Mesh(new THREE.SphereGeometry(0.018 * (1 - s * 0.5), 8, 8), suckerMat);
-          cup.position.set(pt.x, pt.y - 0.025 * (1 - s * 0.5), pt.z);
-          armGrp.add(cup);
-        }
-
         bodyRoot.add(armGrp);
+
+        const segs = [];
+        for (let j = 0; j < 10; j++) {
+          const r = 0.070 * (1 - (j / 10) * 0.72);
+          const seg = new THREE.Mesh(new THREE.SphereGeometry(r, 10, 8), aqMat);
+          seg.position.set(j * 0.105, -0.04 - j * 0.032, 0);
+          if (j < 9) {
+            const cup = new THREE.Mesh(new THREE.SphereGeometry(r * 0.38, 6, 6), suckerMat);
+            cup.position.set(0, -r * 0.75, 0);
+            seg.add(cup);
+          }
+          armGrp.add(seg);
+          segs.push(seg);
+        }
         entity.parts.legs.push(armGrp);
+        entity.parts.tentacles.push({ root: armGrp, segs, index: i });
       }
+      entity.parts.isOctopus = true;
 
-    } else if (type === "crocodile") {
-      // 🐊 मगरमच्छ: गोलाईदार प्राकृतिक मांसल शरीर, लंबा थूथन, नुकीले दाँत और लचकदार पूँछ
-      const bellyMat = new THREE.MeshPhysicalMaterial({ color: 0xd9f99d, roughness: 0.45, clearcoat: 0.25 });
+} else if (type === "crocodile") {
+      // 🐊 असली जैसा बड़ा, मोटा, ज़्यादा काँटों और बड़े दाँतों वाला मगरमच्छ
+      const bellyMat = new THREE.MeshPhysicalMaterial({ color: 0xf1f5f9, roughness: 0.45, clearcoat: 0.2 });
+      const stripeMat = new THREE.MeshStandardMaterial({ color: 0x65a30d, roughness: 0.7 });
+      const scuteMat = new THREE.MeshStandardMaterial({ color: 0x14532d, roughness: 0.75 });
       const toothMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.2 });
+      const clawMat = new THREE.MeshStandardMaterial({ color: 0x1c1917, roughness: 0.35 });
 
-      // 1. गोलाईदार मांसल धड़
-      const torso = new THREE.Mesh(new THREE.SphereGeometry(0.34, 26, 22), aqMat);
-      torso.scale.set(0.96, 0.54, 2.30);
-      torso.position.set(0, 0.23, 0);
-      torso.castShadow = true;
-      bodyRoot.add(torso);
+      // 1. अखंड और मोटा लचीला शरीर (4 ओवरलैपिंग हिस्से)
+      entity.parts.crocSegs = [];
+      const crocSpecs = [
+        { rx: 0.46, ry: 0.25, rz: 0.56, z: 0.56 },  // छाती व कंधे
+        { rx: 0.52, ry: 0.27, rz: 0.62, z: 0.00 },  // बीच का भारी पेट
+        { rx: 0.45, ry: 0.24, rz: 0.54, z: -0.46 }, // कूल्हा
+        { rx: 0.34, ry: 0.19, rz: 0.50, z: -0.84 }  // पूँछ का आधार
+      ];
 
-      const belly = new THREE.Mesh(new THREE.SphereGeometry(0.30, 22, 18), bellyMat);
-      belly.scale.set(0.90, 0.36, 2.15);
-      belly.position.set(0, 0.14, 0);
-      bodyRoot.add(belly);
+      let cParent = bodyRoot;
+      crocSpecs.forEach((b, i) => {
+        const segPivot = new THREE.Group();
+        segPivot.position.set(0, i === 0 ? 0.39 : 0, i === 0 ? b.z : -0.40);
+        cParent.add(segPivot);
 
-      // पीठ पर दोहरी खुरदरी धारियाँ (Scutes)
-      for (let z = -0.58; z <= 0.58; z += 0.15) {
-        [-0.095, 0.095].forEach(sx => {
-          const scute = new THREE.Mesh(new THREE.SphereGeometry(0.036, 8, 8), aqMat);
-          scute.scale.set(0.75, 1.35, 1.45);
-          scute.position.set(sx, 0.39, z);
-          bodyRoot.add(scute);
+        const torsoMesh = new THREE.Mesh(new THREE.SphereGeometry(1, 26, 20), aqMat);
+        torsoMesh.scale.set(b.rx, b.ry, b.rz);
+        torsoMesh.castShadow = true;
+        segPivot.add(torsoMesh);
+
+        // निचला सफ़ेद पेट
+        const belly = new THREE.Mesh(new THREE.SphereGeometry(1, 18, 14), bellyMat);
+        belly.scale.set(b.rx * 0.88, b.ry * 0.50, b.rz * 0.90);
+        belly.position.y = -b.ry * 0.54;
+        segPivot.add(belly);
+
+        // पेट पर आड़ी धारियाँ
+        for (let st = -1; st <= 1; st++) {
+          const stripe = new THREE.Mesh(new THREE.TorusGeometry(b.rx * 0.78, 0.017, 8, 18, Math.PI), stripeMat);
+          stripe.rotation.set(Math.PI / 2, 0, Math.PI);
+          stripe.scale.set(1.0, 0.34, 1.0);
+          stripe.position.set(0, -b.ry * 0.88, st * (b.rz * 0.32));
+          segPivot.add(stripe);
+        }
+
+        // पीठ के ऊपर ज़्यादा और बड़े काँटे (3 पंक्तियाँ, हर सेगमेंट में घने)
+        [-0.22, 0, 0.22].forEach((sx, rowIdx) => {
+          [-0.28, -0.09, 0.10, 0.28].forEach(sz => {
+            const isCenter = rowIdx === 1;
+            const scute = new THREE.Mesh(
+              new THREE.ConeGeometry(isCenter ? 0.068 : 0.056, isCenter ? 0.18 : 0.145, 6),
+              scuteMat
+            );
+            scute.scale.set(0.85, 1.0, 1.38);
+            scute.position.set(sx * (1 - i * 0.15), b.ry * (isCenter ? 0.96 : 0.88), sz);
+            scute.rotation.x = -0.22;
+            segPivot.add(scute);
+          });
         });
-      }
 
-      // 2. सिर और लंबा गोलाईदार जबड़ा + नाक के नथुने + दाँत
+        entity.parts.crocSegs.push(segPivot);
+        cParent = segPivot;
+      });
+
+      // 2. भारी, उभरा हुआ सिर + साफ़ दिखने वाली आँखें + ज़्यादा काँटे + बड़े दाँत
       const headGrp = new THREE.Group();
-      headGrp.position.set(0, 0.24, 0.70);
+      headGrp.position.set(0, 0.06, 0.42);
 
-      const skull = new THREE.Mesh(new THREE.SphereGeometry(0.21, 20, 18), aqMat);
-      skull.scale.set(1.06, 0.62, 1.25);
-      skull.position.set(0, 0.04, 0.08);
+      const skull = new THREE.Mesh(new THREE.SphereGeometry(0.34, 24, 20), aqMat);
+      skull.scale.set(1.06, 0.72, 1.28);
+      skull.position.set(0, 0.09, 0.10);
       headGrp.add(skull);
 
-      const upperSnout = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.16, 0.60, 16), aqMat);
-      upperSnout.rotation.x = Math.PI / 2;
-      upperSnout.scale.set(1.16, 1, 0.46);
-      upperSnout.position.set(0, 0.035, 0.44);
+      // आँखों के ऊपर हड्डी (Brow Ridges) — आँखों से थोड़ा पीछे/ऊपर ताकि आँखें साफ़ दिखें
+      [-0.17, 0.17].forEach(bx => {
+        const brow = new THREE.Mesh(new THREE.SphereGeometry(0.095, 14, 12), aqMat);
+        brow.scale.set(0.90, 0.65, 1.25);
+        brow.position.set(bx, 0.26, 0.12);
+        headGrp.add(brow);
+      });
+
+      // सिर के ऊपर साफ़ दिखने वाले बड़े काँटे (Neck & Skull Spikes)
+      [-0.15, 0, 0.15].forEach((kx, idx) => {
+        [-0.08, 0.08].forEach(kz => {
+          const hSp = new THREE.Mesh(
+            new THREE.ConeGeometry(idx === 1 ? 0.058 : 0.048, idx === 1 ? 0.16 : 0.13, 6),
+            scuteMat
+          );
+          hSp.position.set(kx, idx === 1 ? 0.34 : 0.30, kz - 0.06);
+          hSp.rotation.x = -0.25;
+          headGrp.add(hSp);
+        });
+      });
+
+      // ऊपरी लंबा थूथन
+      const upperSnout = new THREE.Mesh(new THREE.SphereGeometry(0.24, 20, 14), aqMat);
+      upperSnout.scale.set(1.04, 0.56, 2.30);
+      upperSnout.position.set(0, 0.08, 0.58);
       headGrp.add(upperSnout);
 
-      // थूथन के सिरे पर नाक के उभार
-      [-0.04, 0.04].forEach(nx => {
-        const nostril = new THREE.Mesh(new THREE.SphereGeometry(0.024, 10, 10), aqMat);
-        nostril.position.set(nx, 0.075, 0.70);
+      // नथुने
+      [-0.065, 0.065].forEach(nx => {
+        const nostril = new THREE.Mesh(new THREE.SphereGeometry(0.040, 10, 10), aqMat);
+        nostril.position.set(nx, 0.16, 0.98);
         headGrp.add(nostril);
       });
 
-      const lowerJaw = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.145, 0.56, 16), bellyMat);
-      lowerJaw.rotation.x = Math.PI / 2;
-      lowerJaw.scale.set(1.12, 1, 0.38);
-      lowerJaw.position.set(0, -0.03, 0.42);
-      headGrp.add(lowerJaw);
-
-      // दोनों तरफ़ दिखने वाले नुकीले दाँत
-      for (let tz = 0.20; tz <= 0.66; tz += 0.085) {
-        const wFactor = 1.0 - ((tz - 0.20) / 0.52) * 0.42;
-        [-0.125 * wFactor, 0.125 * wFactor].forEach(tx => {
-          const tooth = new THREE.Mesh(new THREE.ConeGeometry(0.013, 0.045, 6), toothMat);
+      // ज़्यादा और बड़े ऊपरी दाँत (दोनों तरफ़ घनी पंक्ति)
+      for (let tz = 0.24; tz <= 0.98; tz += 0.082) {
+        const wFactor = 1.0 - ((tz - 0.24) / 0.80) * 0.42;
+        [-0.205 * wFactor, 0.205 * wFactor].forEach(tx => {
+          const tooth = new THREE.Mesh(new THREE.ConeGeometry(0.028, 0.115, 6), toothMat);
           tooth.rotation.x = Math.PI;
-          tooth.position.set(tx, -0.005, tz);
+          tooth.position.set(tx, -0.012, tz);
           headGrp.add(tooth);
         });
       }
 
-      addRealisticEyes(headGrp, 0.11, 0.14, 0.12, 0.044, 0xeab308);
-      bodyRoot.add(headGrp);
+      // बोलने वाला निचला जबड़ा — ऊपर हरा, नीचे सफ़ेद + निचले बड़े दाँत
+      const lowerJaw = new THREE.Group();
+      lowerJaw.position.set(0, -0.02, 0.10);
 
-      // 3. लंबी लचकदार पूँछ
-      const tailGrp = new THREE.Group();
-      tailGrp.position.set(0, 0.20, -0.70);
-      const tailMesh = new THREE.Mesh(new THREE.ConeGeometry(0.23, 1.25, 18), aqMat);
-      tailMesh.rotation.x = -Math.PI / 2;
-      tailMesh.scale.set(0.84, 1, 0.60);
-      tailMesh.position.z = -0.58;
-      tailGrp.add(tailMesh);
-      entity.parts.tail = tailGrp;
-      bodyRoot.add(tailGrp);
+      const jawTopGreen = new THREE.Mesh(new THREE.SphereGeometry(0.22, 18, 12), aqMat);
+      jawTopGreen.scale.set(1.02, 0.28, 2.22);
+      jawTopGreen.position.set(0, 0.005, 0.44);
+      lowerJaw.add(jawTopGreen);
 
-      // 4. चार मुड़े हुए मज़बूत पैर + पंजे
+      const jawBottomWhite = new THREE.Mesh(new THREE.SphereGeometry(0.205, 18, 12), bellyMat);
+      jawBottomWhite.scale.set(0.96, 0.28, 2.16);
+      jawBottomWhite.position.set(0, -0.042, 0.42);
+      lowerJaw.add(jawBottomWhite);
+
+      // निचले जबड़े पर ऊपर की ओर निकले बड़े दाँत
+      for (let tz = 0.20; tz <= 0.82; tz += 0.092) {
+        const wFactor = 1.0 - ((tz - 0.20) / 0.72) * 0.42;
+        [-0.175 * wFactor, 0.175 * wFactor].forEach(tx => {
+          const lTooth = new THREE.Mesh(new THREE.ConeGeometry(0.024, 0.095, 6), toothMat);
+          lTooth.position.set(tx, 0.045, tz);
+          lowerJaw.add(lTooth);
+        });
+      }
+
+      headGrp.add(lowerJaw);
+      
+      // दाँतों के बीच लंबी गुलाबी जीभ (Tongue)
+      const tongueMat = new THREE.MeshStandardMaterial({ color: 0xe11d48, roughness: 0.45 });
+      const crocTongue = new THREE.Mesh(new THREE.SphereGeometry(0.11, 14, 10), tongueMat);
+      crocTongue.scale.set(0.88, 0.28, 2.35);
+      crocTongue.position.set(0, 0.042, 0.42);
+      lowerJaw.add(crocTongue);
+      entity.parts.tongue = crocTongue;
+
+      // आँखें अब ऊपर और बाहर की तरफ़ हैं ताकि बिल्कुल साफ़ दिखें
+      addRealisticEyes(headGrp, 0.18, 0.29, 0.24, 0.068, 0x050505);
+      entity.parts.crocSegs[0].add(headGrp);
+      entity.parts.head = headGrp;
+      entity.parts.lowerJaw = lowerJaw;
+      entity.parts.jaw = lowerJaw;
+
+      // 3. लंबी, मोटी और लचीली पूँछ (3 जुड़े हिस्से + ज़्यादा और बड़े काँटे)
+      entity.parts.crocTailSegs = [];
+      let tParent = entity.parts.crocSegs[3];
+      for (let k = 0; k < 3; k++) {
+        const tPivot = new THREE.Group();
+        tPivot.position.set(0, 0, k === 0 ? -0.32 : -0.42);
+        const rad = 0.26 * (1 - k * 0.24);
+        const tMesh = new THREE.Mesh(new THREE.SphereGeometry(rad, 16, 12), aqMat);
+        tMesh.scale.set(0.84, 0.72, 2.25);
+        tMesh.position.z = -0.22;
+        tPivot.add(tMesh);
+
+        [-0.04, -0.20, -0.36].forEach(cz => {
+          const tSpike = new THREE.Mesh(
+            new THREE.ConeGeometry(0.055 * (1 - k * 0.2), 0.17 * (1 - k * 0.15), 5),
+            scuteMat
+          );
+          tSpike.position.set(0, rad * 0.76, cz);
+          tSpike.rotation.x = -0.35;
+          tPivot.add(tSpike);
+        });
+
+        tParent.add(tPivot);
+        entity.parts.crocTailSegs.push(tPivot);
+        tParent = tPivot;
+      }
+      entity.parts.tail = entity.parts.crocTailSegs[0];
+
+      // 4. सही दिशा में जुड़े हुए 4 पैर (मोटा सिरा शरीर में, पतला सिरा घुटने में) + पंजे, उंगलियाँ व नाखून
       entity.parts.legs = [];
-      [[-0.30, 0.44], [0.30, 0.44], [-0.30, -0.44], [0.30, -0.44]].forEach(([lx, lz]) => {
+      entity.parts.crocKnees = [];
+      [
+        { lx: -0.38, lz: 0.12, idx: 0, side: -1 },
+        { lx:  0.38, lz: 0.12, idx: 0, side:  1 },
+        { lx: -0.36, lz: -0.02, idx: 2, side: -1 },
+        { lx:  0.36, lz: -0.02, idx: 2, side:  1 }
+      ].forEach(({ lx, lz, idx, side }) => {
         const legPivot = new THREE.Group();
-        legPivot.position.set(lx, 0.16, lz);
-        const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.072, 0.055, 0.23, 12), aqMat);
-        leg.position.y = -0.08;
-        leg.rotation.z = lx < 0 ? 0.38 : -0.38;
-        const paw = new THREE.Mesh(new THREE.SphereGeometry(0.080, 12, 10), aqMat);
-        paw.scale.set(1.15, 0.36, 1.40);
-        paw.position.set(lx < 0 ? -0.04 : 0.04, -0.15, 0.05);
-        legPivot.add(leg, paw);
-        bodyRoot.add(legPivot);
-        entity.parts.legs.push(legPivot);
-      });
+        legPivot.position.set(lx, -0.04, lz);
 
-    } else if (type === "frog") {
+        // कंधे / कूल्हे का गोल जोड़
+        const hipBall = new THREE.Mesh(new THREE.SphereGeometry(0.118, 14, 12), aqMat);
+        legPivot.add(hipBall);
+
+        // ऊपरी पैर: सही कोण (side * 0.90) ताकि मोटा सिरा शरीर में और पतला सिरा बाहर घुटने में लगे
+        const upperLeg = new THREE.Mesh(new THREE.CylinderGeometry(0.112, 0.086, 0.28, 14), aqMat);
+        upperLeg.position.set(side * 0.105, -0.08, 0);
+        upperLeg.rotation.z = side * 0.90;
+        upperLeg.castShadow = true;
+        legPivot.add(upperLeg);
+
+        // घुटने का जोड़ (upperLeg के पतले बाहरी सिरे पर)
+        const kneePivot = new THREE.Group();
+        kneePivot.position.set(side * 0.21, -0.16, 0);
+
+        const kneeBall = new THREE.Mesh(new THREE.SphereGeometry(0.088, 14, 12), aqMat);
+        kneePivot.add(kneeBall);
+
+        // निचला पैर
+        const lowerLeg = new THREE.Mesh(new THREE.CylinderGeometry(0.082, 0.068, 0.24, 14), aqMat);
+        lowerLeg.position.set(0, -0.10, 0.02);
+        lowerLeg.rotation.x = 0.20;
+        lowerLeg.castShadow = true;
+        kneePivot.add(lowerLeg);
+
+        // चौड़ा पंजा
+        const paw = new THREE.Mesh(new THREE.SphereGeometry(0.10, 12, 10), aqMat);
+        paw.scale.set(1.25, 0.36, 1.48);
+        paw.position.set(0, -0.20, 0.10);
+        kneePivot.add(paw);
+
+        // 4 उंगलियाँ और नुकीले नाखून
+        [-0.075, -0.025, 0.025, 0.075].forEach(tx => {
+          const toe = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.014, 0.11, 8), aqMat);
+          toe.rotation.x = Math.PI / 2;
+          toe.position.set(tx, -0.205, 0.23);
+          kneePivot.add(toe);
+
+          const claw = new THREE.Mesh(new THREE.ConeGeometry(0.014, 0.055, 6), clawMat);
+          claw.rotation.x = Math.PI / 2 + 0.15;
+          claw.position.set(tx, -0.208, 0.30);
+          kneePivot.add(claw);
+        });
+
+        legPivot.add(kneePivot);
+        entity.parts.crocSegs[idx].add(legPivot);
+        entity.parts.legs.push(legPivot);
+        entity.parts.crocKnees.push(kneePivot);
+      });
+      entity.parts.isCroc = true;
+            
+        } else if (type === "frog") {
       // 🐸 मेंढक: गोलाईदार शरीर, पीठ के धब्बे, बड़ी उभरी आँखें और मज़बूत Z-आकार के पैर
       const bellyMat = new THREE.MeshPhysicalMaterial({ color: 0xfef08a, roughness: 0.25, clearcoat: 0.75 });
       const spotMat = new THREE.MeshStandardMaterial({ color: 0x15803d, roughness: 0.3 });
@@ -3764,11 +4034,9 @@ function create3DAnimal(type, customData = null) {
         bodyRoot.add(spot);
       });
 
-      // बड़ी उभरी आँखें
       addRealisticEyes(bodyRoot, 0.125, 0.40, 0.19, 0.068, 0x111111);
 
       entity.parts.legs = [];
-      // अगले पैर
       [-0.18, 0.18].forEach(fx => {
         const fLeg = new THREE.Mesh(new THREE.CylinderGeometry(0.034, 0.026, 0.23, 10), aqMat);
         fLeg.position.set(fx, 0.115, 0.19);
@@ -3779,7 +4047,6 @@ function create3DAnimal(type, customData = null) {
         entity.parts.legs.push(fLeg);
       });
 
-      // पिछले मुड़े हुए मज़बूत Z-आकार के कूदने वाले पैर
       [-0.24, 0.24].forEach(bx => {
         const bPivot = new THREE.Group();
         bPivot.position.set(bx, 0.15, -0.16);
@@ -3818,37 +4085,106 @@ function create3DAnimal(type, customData = null) {
       });
 
     } else {
-      const sc = type === "whale" ? 1.85 : (type === "shark" ? 1.35 : (type === "dolphin" ? 1.15 : 0.75));
-      const body = new THREE.Mesh(new THREE.SphereGeometry(0.38 * sc, 26, 26), aqMat);
-      body.scale.set(0.74, 0.86, 2.22);
-      body.position.y = 0.75 * sc;
+      // 🐟 मछली / डॉल्फ़िन / शार्क / व्हेल — मुँह, गलफड़े, 5 लचीले जॉइंट्स, पंख और पूँछ के साथ
+      const sc = type === "whale" ? 1.85 : (type === "shark" ? 1.35 : (type === "dolphin" ? 1.15 : 0.78));
+      const bellyMat = new THREE.MeshPhysicalMaterial({ color: 0xf8fafc, roughness: 0.2, clearcoat: 0.8 });
+      const gillMat = new THREE.MeshStandardMaterial({ color: 0x991b1b, roughness: 0.7 });
 
-      const aqBelly = new THREE.Mesh(
-        new THREE.SphereGeometry(0.34 * sc, 20, 20),
-        new THREE.MeshPhysicalMaterial({ color: 0xf8fafc, roughness: 0.2, clearcoat: 0.8 })
-      );
-      aqBelly.scale.set(0.68, 0.55, 2.02);
-      aqBelly.position.set(0, 0.62 * sc, 0.04 * sc);
-      bodyRoot.add(aqBelly);
+      entity.parts.fishSegs = [];
+      const segSpecs = [
+        { rx: 0.26, ry: 0.34, rz: 0.30, z: 0.32 },
+        { rx: 0.29, ry: 0.37, rz: 0.34, z: 0.00 },
+        { rx: 0.24, ry: 0.30, rz: 0.30, z: -0.28 },
+        { rx: 0.17, ry: 0.22, rz: 0.26, z: -0.52 },
+        { rx: 0.10, ry: 0.13, rz: 0.22, z: -0.72 }
+      ];
 
-      addRealisticEyes(bodyRoot, 0.20 * sc, 0.81 * sc, 0.54 * sc, 0.042 * sc, 0x111111);
+      let fParent = bodyRoot;
+      segSpecs.forEach((s, i) => {
+        const pivot = new THREE.Group();
+        pivot.position.set(0, i === 0 ? 0.72 * sc : 0, i === 0 ? s.z * sc : -0.26 * sc);
+        fParent.add(pivot);
 
-      [-1, 1].forEach(side => {
-        const pFin = new THREE.Mesh(new THREE.ConeGeometry(0.14 * sc, 0.42 * sc, 4), aqMat);
-        pFin.rotation.z = side * -1.15;
-        pFin.position.set(side * 0.32 * sc, 0.64 * sc, 0.18 * sc);
-        bodyRoot.add(pFin);
+        const segMesh = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 18), aqMat);
+        segMesh.scale.set(s.rx * sc, s.ry * sc, s.rz * sc);
+        segMesh.castShadow = true;
+        pivot.add(segMesh);
+
+        // सफ़ेद पेट का हिस्सा
+        const fBelly = new THREE.Mesh(new THREE.SphereGeometry(1, 14, 12), bellyMat);
+        fBelly.scale.set(s.rx * 0.86 * sc, s.ry * 0.45 * sc, s.rz * 0.90 * sc);
+        fBelly.position.y = -s.ry * 0.56 * sc;
+        pivot.add(fBelly);
+
+        entity.parts.fishSegs.push(pivot);
+        fParent = pivot;
+
+        // सिर (i === 0): आँखें, बात करने वाला मुँह, गलफड़े और साइड वाले पंख (Fins)
+        if (i === 0) {
+          entity.parts.head = pivot;
+          addRealisticEyes(pivot, 0.19 * sc, 0.08 * sc, 0.20 * sc, 0.044 * sc, 0x111111);
+
+          // बोलने वाला मुँह (ऊपरी व निचला जबड़ा)
+          const mouthPivot = new THREE.Group();
+          mouthPivot.position.set(0, -0.06 * sc, 0.27 * sc);
+          const upperLip = new THREE.Mesh(new THREE.SphereGeometry(0.08 * sc, 12, 10), aqMat);
+          upperLip.scale.set(1.3, 0.45, 0.8);
+          upperLip.position.set(0, 0.03 * sc, 0);
+
+          const lowerJaw = new THREE.Group();
+          const lowerLip = new THREE.Mesh(new THREE.SphereGeometry(0.075 * sc, 12, 10), bellyMat);
+          lowerLip.scale.set(1.2, 0.42, 0.85);
+          lowerLip.position.set(0, -0.025 * sc, 0.01 * sc);
+          lowerJaw.add(lowerLip);
+          mouthPivot.add(upperLip, lowerJaw);
+          pivot.add(mouthPivot);
+          entity.parts.lowerJaw = lowerJaw;
+          entity.parts.jaw = lowerJaw;
+
+          // गलफड़े (Gills - बाएँ व दाएँ)
+          entity.parts.gills = [];
+          [-1, 1].forEach(side => {
+            const gill = new THREE.Mesh(new THREE.BoxGeometry(0.035 * sc, 0.24 * sc, 0.08 * sc), gillMat);
+            gill.position.set(side * 0.24 * sc, -0.02 * sc, 0.02 * sc);
+            gill.rotation.y = side * 0.32;
+            pivot.add(gill);
+            entity.parts.gills.push(gill);
+          });
+
+          // साइड वाले पंख (Pectoral Fins)
+          entity.parts.sideFins = [];
+          [-1, 1].forEach(side => {
+            const finPivot = new THREE.Group();
+            finPivot.position.set(side * 0.24 * sc, -0.08 * sc, -0.05 * sc);
+            const pFin = new THREE.Mesh(new THREE.ConeGeometry(0.13 * sc, 0.40 * sc, 4), aqMat);
+            pFin.rotation.z = side * -1.15;
+            pFin.position.set(side * 0.14 * sc, -0.04 * sc, 0);
+            finPivot.add(pFin);
+            pivot.add(finPivot);
+            entity.parts.sideFins.push(finPivot);
+          });
+        }
+
+        // पीठ का पंख (Dorsal Fin)
+        if (i === 1 && (type === "shark" || type === "dolphin" || type === "fish")) {
+          const dFin = new THREE.Mesh(new THREE.ConeGeometry(0.15 * sc, 0.42 * sc, 4), aqMat);
+          dFin.position.set(0, 0.42 * sc, -0.02 * sc);
+          dFin.rotation.x = -0.25;
+          pivot.add(dFin);
+        }
       });
 
-      if (type === "shark" || type === "dolphin" || type === "fish") {
-        const dFin = new THREE.Mesh(new THREE.ConeGeometry(0.16 * sc, 0.44 * sc, 4), aqMat);
-        dFin.position.set(0, 1.12 * sc, -0.05); dFin.rotation.x = -0.25;
-        bodyRoot.add(dFin);
-      }
-      const tail = new THREE.Mesh(new THREE.ConeGeometry(0.34 * sc, 0.50 * sc, 4), aqMat);
-      tail.rotation.x = -Math.PI / 2; tail.position.set(0, 0.75 * sc, -0.94 * sc);
-      entity.parts.tail = tail;
-      bodyRoot.add(body, tail);
+      // लचीली पूँछ (Tail Fin) आखिरी सेगमेंट से जुड़ी हुई
+      const tailPivot = new THREE.Group();
+      tailPivot.position.set(0, 0, -0.14 * sc);
+      const tail = new THREE.Mesh(new THREE.ConeGeometry(0.32 * sc, 0.48 * sc, 4), aqMat);
+      tail.rotation.x = -Math.PI / 2;
+      tail.scale.set(0.28, 1.0, 1.0);
+      tail.position.set(0, 0, -0.22 * sc);
+      tailPivot.add(tail);
+      fParent.add(tailPivot);
+      entity.parts.tail = tailPivot;
+      entity.parts.isFish = true;
     }
 
     // 🎯 100% टच सिलेक्शन के लिए अदृश्य हिटबॉक्स (Invisible Hitbox) + हर मेश पर entityId लगाना
@@ -4302,6 +4638,14 @@ function create3DAnimal(type, customData = null) {
   sceneEntities.push(entity);
   selectEntity(entity);
   return entity;
+}
+
+function setMonkeyAction(stance, action) {
+  if (typeof selectedEntity === "undefined" || !selectedEntity || !selectedEntity.data) return;
+  selectedEntity.data.monkeyStance = stance; // "quad" या "bipedal"
+  selectedEntity.data.anim = action;
+  selectedEntity.data.lockedAnim = action;
+  selectedEntity.data.pose = stance === "quad" ? "crawl" : action;
 }
 
 // 🔗 जानवर (गाय/घोड़े) को नज़दीकी वाहन से जोड़ना
@@ -5230,12 +5574,21 @@ function applyCharacterOutfit(entity, outfitType) {
 
   if (!outfitType || outfitType === "none") return;
 
-  const rootObj   = parts.bodyRoot || entity.group;
-  const headPart  = parts.headGroup  || parts.head  || null;
-  const chestPart = parts.chestGroup || parts.chest || parts.torsoGroup || parts.torso || parts.waistPivot || null;
-  const hipPart   = parts.hipGroup   || parts.pelvis|| parts.hips       || parts.waist || parts.waistPivot || null;
-  const armLPart  = parts.armLGroup  || parts.armL  || parts.shoulderL  || null;
-  const armRPart  = parts.armRGroup  || parts.armR  || parts.shoulderR  || null;
+  const rootObj    = parts.bodyRoot || entity.group;
+  const headPart   = parts.headGroup  || parts.head  || null;
+  const chestPart  = parts.chestGroup || parts.chest || parts.torsoGroup || parts.torso || parts.waistPivot || null;
+  const hipPart    = parts.hipGroup   || parts.pelvis|| parts.hips       || parts.waist || parts.waistPivot || null;
+  const armLPart   = parts.armLGroup  || parts.armL  || parts.shoulderL  || null;
+  const armRPart   = parts.armRGroup  || parts.armR  || parts.shoulderR  || null;
+  const elbowLPart = parts.elbowL || null;
+  const elbowRPart = parts.elbowR || null;
+  const legLPart   = parts.legLGroup  || parts.legL  || parts.thighL     || null;
+  const legRPart   = parts.legRGroup  || parts.legR  || parts.thighR     || null;
+  const kneeLPart  = parts.kneeL  || parts.shinL  || null;
+  const kneeRPart  = parts.kneeR  || parts.shinR  || null;
+
+  const bodyW = entity.data.body === "thin" ? 0.80 : (entity.data.body === "fat" ? 1.38 : (entity.data.body === "muscular" ? 1.24 : 1.0));
+  const armW  = entity.data.body === "thin" ? 0.78 : (entity.data.body === "fat" ? 1.25 : (entity.data.body === "muscular" ? 1.35 : 1.0));
 
   rootObj.updateMatrixWorld(true);
   const box = new THREE.Box3().setFromObject(rootObj);
@@ -5243,6 +5596,7 @@ function applyCharacterOutfit(entity, outfitType) {
   const worldRootPos = new THREE.Vector3();
   rootObj.getWorldPosition(worldRootPos);
 
+  // ✅ Purana wahi headScale rakha hai
   const headScale = Math.max(1.02, (totalH * 0.10) / 0.135);
   const bodyScale = Math.max(0.88, (totalH * 0.185) / 0.38);
   const fitY      = Math.max(0.98, totalH / 1.72);
@@ -5254,12 +5608,14 @@ function applyCharacterOutfit(entity, outfitType) {
   headAccGrp.scale.setScalar(headScale);
   chestAccGrp.scale.set(bodyScale, fitY, bodyScale);
   hipAccGrp.scale.set(bodyScale * 0.94, fitY, bodyScale * 0.94);
-
+  
   if (headPart && headPart.isObject3D) {
-    headAccGrp.position.y = totalH * 0.04;
+    // ✅ Purane 0.04 se thoda neeche (0.025) kiya taaki sar par sahi baithe
+    headAccGrp.position.y = totalH * 0.025;
     headPart.add(headAccGrp);
+  
   } else {
-    headAccGrp.position.y = (box.max.y - worldRootPos.y) - (totalH * 0.07);
+    headAccGrp.position.y = (box.max.y - worldRootPos.y) - (totalH * 0.09);
     rootObj.add(headAccGrp);
   }
 
@@ -5294,41 +5650,53 @@ function applyCharacterOutfit(entity, outfitType) {
   const emeraldMat = new THREE.MeshPhysicalMaterial({ color: 0x059669, roughness: 0.10, clearcoat: 1.0 });
   const leatherMat = new THREE.MeshStandardMaterial({ color: 0x451a03, roughness: 0.55 });
 
+  // ✅ बाजूबंद बाहर (0.074 * armW) और चूड़ियाँ सीधे elbow (कलाई) से जुड़ीं ताकि चलने पर अलग न हों
   function addArmJewelry(mat, wristCount = 2, upperCount = 1) {
-    [armLPart, armRPart].forEach(ap => {
-      if (!ap || !ap.isObject3D) return;
-      for (let i = 0; i < upperCount; i++) {
-        const armlet = new THREE.Mesh(new THREE.TorusGeometry(0.058, 0.008, 8, 18), mat);
-        armlet.rotation.x = Math.PI / 2;
-        armlet.position.y = -0.13 - i * 0.022;
-        ap.add(markAcc(armlet));
-        entity.outfitMeshes.push(armlet);
+    const pairs = [
+      { upper: armLPart, lower: elbowLPart || armLPart },
+      { upper: armRPart, lower: elbowRPart || armRPart }
+    ];
+    pairs.forEach(({ upper, lower }) => {
+      if (upper && upper.isObject3D) {
+        for (let i = 0; i < upperCount; i++) {
+          const armlet = new THREE.Mesh(new THREE.TorusGeometry(0.074 * armW, 0.0085, 8, 18), mat);
+          armlet.rotation.x = Math.PI / 2;
+          armlet.position.y = -0.135 - i * 0.022;
+          upper.add(markAcc(armlet));
+          entity.outfitMeshes.push(armlet);
+        }
       }
-      for (let i = 0; i < wristCount; i++) {
-        const bangle = new THREE.Mesh(new THREE.TorusGeometry(0.046, 0.007, 8, 18), mat);
-        bangle.rotation.x = Math.PI / 2;
-        bangle.position.y = -0.43 - i * 0.016;
-        ap.add(markAcc(bangle));
-        entity.outfitMeshes.push(bangle);
+      if (lower && lower.isObject3D) {
+        const isElbow = (lower === elbowLPart || lower === elbowRPart);
+        const startY = isElbow ? -0.22 : -0.51;
+        for (let i = 0; i < wristCount; i++) {
+          const bangle = new THREE.Mesh(new THREE.TorusGeometry(0.048 * armW, 0.0075, 8, 18), mat);
+          bangle.rotation.x = Math.PI / 2;
+          bangle.position.y = startY + i * 0.015;
+          lower.add(markAcc(bangle));
+          entity.outfitMeshes.push(bangle);
+        }
       }
     });
   }
 
+  // ✅ पायल सीधे knee (टखने) से जुड़ी और नीचे (y = -0.31) की गई ताकि चलते समय अलग न हो
   function addLegJewelry(mat, count = 2) {
-    const legLPart = parts.legLGroup || parts.legL || parts.shinL || parts.thighL || null;
-    const legRPart = parts.legRGroup || parts.legR || parts.shinR || parts.thighR || null;
-
-    [legLPart, legRPart].forEach(lp => {
-      if (!lp || !lp.isObject3D) return;
-      lp.updateMatrixWorld(true);
-      const lBox = new THREE.Box3().setFromObject(lp);
-      const lHeight = (lBox.max.y - lBox.min.y) || 0.65;
+    const pairs = [
+      { leg: legLPart, knee: kneeLPart },
+      { leg: legRPart, knee: kneeRPart }
+    ];
+    pairs.forEach(({ leg, knee }) => {
+      const target = (knee && knee.isObject3D) ? knee : leg;
+      if (!target || !target.isObject3D) return;
+      const isKnee = (target === knee);
+      const startY = isKnee ? -0.31 : -0.66;
 
       for (let i = 0; i < count; i++) {
-        const anklet = new THREE.Mesh(new THREE.TorusGeometry(0.052, 0.008, 8, 18), mat);
+        const anklet = new THREE.Mesh(new THREE.TorusGeometry(0.052 * bodyW, 0.0085, 8, 18), mat);
         anklet.rotation.x = Math.PI / 2;
-        anklet.position.y = -(lHeight * 0.78) - i * 0.018;
-        lp.add(markAcc(anklet));
+        anklet.position.y = startY + i * 0.016;
+        target.add(markAcc(anklet));
         entity.outfitMeshes.push(anklet);
       }
     });
@@ -5338,10 +5706,10 @@ function applyCharacterOutfit(entity, outfitType) {
     [armLPart, armRPart].forEach((ap, idx) => {
       if (!ap || !ap.isObject3D) return;
       const grp = new THREE.Group();
-      const dome = new THREE.Mesh(new THREE.SphereGeometry(0.088, 14, 12, 0, Math.PI * 2, 0, Math.PI * 0.55), mat);
+      const dome = new THREE.Mesh(new THREE.SphereGeometry(0.092 * armW, 14, 12, 0, Math.PI * 2, 0, Math.PI * 0.55), mat);
       grp.add(dome);
       if (trimMat) {
-        const rim = new THREE.Mesh(new THREE.TorusGeometry(0.086, 0.009, 8, 18), trimMat);
+        const rim = new THREE.Mesh(new THREE.TorusGeometry(0.090 * armW, 0.009, 8, 18), trimMat);
         rim.rotation.x = Math.PI / 2;
         grp.add(rim);
       }
@@ -5387,10 +5755,11 @@ function applyCharacterOutfit(entity, outfitType) {
     addHip(grp);
   }
 
+  // ✅ गले की माला को थोड़ा और ऊपर किया गया (yTop: 0.175 -> 0.245)
   function addCustomNecklace(styleType, mat, gemMat) {
     const haarGrp = new THREE.Group();
 
-    function createChestFittedArc(radiusX, dropY, tubeRadius, yTop = 0.172, zNeck = 0.118, zChestBulge = 0.056) {
+    function createChestFittedArc(radiusX, dropY, tubeRadius, yTop = 0.245, zNeck = 0.118, zChestBulge = 0.056) {
       const pts = [];
       const steps = 24;
       for (let i = 0; i <= steps; i++) {
@@ -5414,7 +5783,7 @@ function applyCharacterOutfit(entity, outfitType) {
         { rx: 0.125, drop: 0.115, t: 0.013, zBulge: 0.060 },
         { rx: 0.145, drop: 0.158, t: 0.015, zBulge: 0.068 }
       ].forEach((ly) => {
-        const arc = createChestFittedArc(ly.rx, ly.drop, ly.t, 0.175, 0.116, ly.zBulge);
+        const arc = createChestFittedArc(ly.rx, ly.drop, ly.t, 0.248, 0.116, ly.zBulge);
         haarGrp.add(arc.mesh);
         if (gemMat) {
           const gem = new THREE.Mesh(new THREE.SphereGeometry(ly.t * 1.35, 10, 10), gemMat);
@@ -5423,8 +5792,8 @@ function applyCharacterOutfit(entity, outfitType) {
         }
       });
     } else if (styleType === "seth_chains") {
-      const arc1 = createChestFittedArc(0.115, 0.095, 0.014, 0.175, 0.116, 0.056);
-      const arc2 = createChestFittedArc(0.138, 0.145, 0.017, 0.173, 0.116, 0.065);
+      const arc1 = createChestFittedArc(0.115, 0.095, 0.014, 0.248, 0.116, 0.056);
+      const arc2 = createChestFittedArc(0.138, 0.145, 0.017, 0.245, 0.116, 0.065);
       haarGrp.add(arc1.mesh, arc2.mesh);
       const locket = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.010, 16), gemMat || mat);
       locket.rotation.x = Math.PI / 2 - 0.15;
@@ -5441,14 +5810,14 @@ function applyCharacterOutfit(entity, outfitType) {
           const bead = new THREE.Mesh(new THREE.SphereGeometry(0.012, 8, 8), mat);
           bead.position.set(
             Math.cos(ang) * ly.rx,
-            0.175 - s * ly.drop,
+            0.248 - s * ly.drop,
             0.116 + Math.pow(s, 0.85) * ly.zBulge
           );
           haarGrp.add(bead);
         }
       });
     } else if (styleType === "tribal_teeth") {
-      const arc = createChestFittedArc(0.120, 0.105, 0.010, 0.175, 0.116, 0.058);
+      const arc = createChestFittedArc(0.120, 0.105, 0.010, 0.248, 0.116, 0.058);
       arc.mesh.material = leatherMat;
       haarGrp.add(arc.mesh);
       const toothCount = 9;
@@ -5461,7 +5830,7 @@ function applyCharacterOutfit(entity, outfitType) {
         haarGrp.add(tooth);
       }
     } else {
-      const arc = createChestFittedArc(0.120, 0.105, 0.013, 0.175, 0.116, 0.058);
+      const arc = createChestFittedArc(0.120, 0.105, 0.013, 0.248, 0.116, 0.058);
       haarGrp.add(arc.mesh);
       if (gemMat) {
         const gem = new THREE.Mesh(new THREE.SphereGeometry(0.018, 10, 10), gemMat);
@@ -5681,6 +6050,7 @@ function applyCharacterOutfit(entity, outfitType) {
         goatSkirt.add(holder);
       }
     });
+    
     addHip(goatSkirt);
   } else if (outfitType === "leather") {
     const darkLeather  = new THREE.MeshStandardMaterial({ color: 0x451a03, roughness: 0.55, metalness: 0.08, side: THREE.DoubleSide });
@@ -5729,10 +6099,10 @@ function toggleSeveredPart(entity, partKey) {
   }
 
   if (partKey === "head") setGroupVisibility([p.headGroup, p.head], !hide);
-  else if (partKey === "armR") setGroupVisibility([p.armRGroup, p.armR, p.forearmR, p.handR], !hide);
-  else if (partKey === "armL") setGroupVisibility([p.armLGroup, p.armL, p.forearmL, p.handL], !hide);
-  else if (partKey === "legR") setGroupVisibility([p.legRGroup, p.legR, p.calfR, p.footR], !hide);
-  else if (partKey === "legL") setGroupVisibility([p.legLGroup, p.legL, p.calfL, p.footL], !hide);
+  else if (partKey === "armR") setGroupVisibility([p.armRGroup, p.armR, p.elbowR, p.forearmR, p.handR], !hide);
+  else if (partKey === "armL") setGroupVisibility([p.armLGroup, p.armL, p.elbowL, p.forearmL, p.handL], !hide);
+  else if (partKey === "legR") setGroupVisibility([p.legRGroup, p.legR, p.kneeR, p.calfR, p.footR], !hide);
+  else if (partKey === "legL") setGroupVisibility([p.legLGroup, p.legL, p.kneeL, p.calfL, p.footL], !hide);
   else if (partKey === "waist") setGroupVisibility([p.hipGroup, p.hip, p.legLGroup, p.legRGroup, p.legL, p.legR], !hide);
 
   const stumpName = "stump_" + partKey;
@@ -5752,7 +6122,6 @@ function toggleSeveredPart(entity, partKey) {
     root.add(stump);
   }
 }
-
 function toggleEmbeddedArrow(entity) {
   if (!entity || !entity.parts) return alert("पहले कोई कैरेक्टर सेलेक्ट करें!");
 
@@ -6292,6 +6661,7 @@ if (parts.handR) parts.handR.rotation.set(0, 0, 0);
         parts.armR.rotation.set(-0.6 - 2.35 * windUp + 2.55 * smash, 0.25 * sideSweep, 0.28 - 0.45 * sideSweep);
         if (parts.elbowR) parts.elbowR.rotation.set(-0.75 + 0.55 * smash, 0, 0);
         parts.armL.rotation.set(-0.45 + 0.35 * smash, -0.35, -0.35);
+        
       } else if (p === "chakra") {
         const phase = (t * 0.78) % 1;
         let spinCharge = 0, launchDist = 0;
@@ -6310,7 +6680,7 @@ if (parts.handR) parts.handR.rotation.set(0, 0, 0);
         if (parts.chakraMesh) {
           parts.chakraMesh.rotation.y = t * 28;
           parts.chakraMesh.position.set(-0.018, -0.305 - launchDist * 3.6, 0.015);
-          parts.chakraMesh.scale.setScalar(1 + launchDist * 0.25);
+          parts.chakraMesh.scale.setScalar(1 + launchDist * 0.55);
         }
       } else if (["horseMount", "horseRide", "horseDismount"].includes(p)) {
         let targetHorse = null, minDist = Infinity;
@@ -6435,11 +6805,22 @@ if (parts.handR) parts.handR.rotation.set(0, 0, 0);
         parts.bodyRoot.position.y = -0.36;
         parts.legL.rotation.x = -1.52; parts.legR.rotation.x = -1.52;
         if (parts.kneeL) parts.kneeL.rotation.x = 1.52; if (parts.kneeR) parts.kneeR.rotation.x = 1.52;
+        
       } else if (p === "eat" || p === "drink") {
-        const cycle = (Math.sin(t * 4) + 1) * 0.5;
-        parts.armR.rotation.set(-0.85 - cycle * 0.65, 0.25, 0.35);
-        if (parts.elbowR) parts.elbowR.rotation.x = -1.25 - cycle * 0.85;
-      } else if (p === "sit") {
+        // ✅ स्पीड स्लो की गई (t * 4 -> t * 2.2)
+        const cycle = (Math.sin(t * 2.25) + 1) * 0.5;
+        parts.armR.rotation.set(
+          -0.35 - cycle * 1.00, 
+         -0.05 + cycle * -0.45,  
+          0.05 + cycle * -0.25   
+        );
+         if (parts.elbowR) {
+          parts.elbowR.rotation.x = -0.45 - cycle * 1.45;
+        }
+        if (parts.head) {
+          parts.head.rotation.x = 0.04 + cycle * 0.14;
+        }
+            } else if (p === "sit") {
         parts.bodyRoot.position.y = -0.32;
         parts.legL.rotation.x = -1.45; parts.legR.rotation.x = -1.45;
         if (parts.kneeL) parts.kneeL.rotation.x = 1.45; if (parts.kneeR) parts.kneeR.rotation.x = 1.45;
@@ -6499,30 +6880,39 @@ if (parts.handR) parts.handR.rotation.set(0, 0, 0);
         const isSmile   = expr.startsWith("smile") || expr.startsWith("happy");
         const isLaugh   = expr.startsWith("laugh");
 
+        // ✅ भौहों और मुँह की असली शुरुआती जगह को सेव करें (अब यह कभी 0.125 पर वापस नहीं भागेगा)
         if (parts.mouth.userData.origZ === undefined) parts.mouth.userData.origZ = parts.mouth.position.z;
-        parts.mouth.position.z = parts.mouth.userData.origZ - 0.006;
+        if (parts.browL.userData.origY === undefined) parts.browL.userData.origY = parts.browL.position.y;
+        if (parts.browR.userData.origY === undefined) parts.browR.userData.origY = parts.browR.position.y;
+
+        const baseBrowY = parts.browL.userData.origY;
+        const baseMouthScale = data.isMonkey ? 1.18 : 0.81;
+
+        parts.mouth.position.z = parts.mouth.userData.origZ - 0.012;
 
         parts.browL.rotation.z = 0; parts.browR.rotation.z = 0;
-        parts.browL.position.y = 0.125; parts.browR.position.y = 0.125;
-        parts.mouth.scale.set(1.18, 1.24, 1.20);
+        parts.browL.position.y = baseBrowY; parts.browR.position.y = baseBrowY;
+        parts.mouth.scale.set(baseMouthScale, baseMouthScale * 1.04, baseMouthScale);
         parts.mouth.rotation.z = 0;
 
         if (isSmile) {
-          parts.browL.position.y = 0.133; parts.browR.position.y = 0.133;
+          parts.browL.position.y = baseBrowY + 0.006; parts.browR.position.y = baseBrowY + 0.006;
           parts.browL.rotation.z = 0.06; parts.browR.rotation.z = -0.06;
-          parts.mouth.scale.set(1.72, 1.08, 1.20);
+          parts.mouth.scale.set(baseMouthScale * 1.42, baseMouthScale * 0.92, baseMouthScale);
         } else if (isLaugh) {
-          parts.browL.position.y = 0.140; parts.browR.position.y = 0.140;
+          parts.browL.position.y = baseBrowY + 0.011; parts.browR.position.y = baseBrowY + 0.011;
           parts.browL.rotation.z = 0.09; parts.browR.rotation.z = -0.09;
-          parts.mouth.scale.set(1.82, 1.52, 1.20);
+          parts.mouth.scale.set(baseMouthScale * 1.52, baseMouthScale * 1.25, baseMouthScale);
         } else if (isAngry) {
           parts.browL.rotation.z = -0.40; parts.browR.rotation.z = 0.40;
-          parts.browL.position.y = 0.106; parts.browR.position.y = 0.106;
-          parts.mouth.scale.set(1.25, 1.02, 1.20); parts.mouth.rotation.z = Math.PI;
+          parts.browL.position.y = baseBrowY - 0.012; parts.browR.position.y = baseBrowY - 0.012;
+          parts.mouth.scale.set(baseMouthScale * 1.05, baseMouthScale * 0.85, baseMouthScale);
+          parts.mouth.rotation.z = Math.PI;
         } else if (isSad) {
           parts.browL.rotation.z = 0.34; parts.browR.rotation.z = -0.34;
-          parts.browL.position.y = 0.118; parts.browR.position.y = 0.118;
-          parts.mouth.scale.set(1.05, 1.02, 1.20); parts.mouth.rotation.z = Math.PI;
+          parts.browL.position.y = baseBrowY - 0.005; parts.browR.position.y = baseBrowY - 0.005;
+          parts.mouth.scale.set(baseMouthScale * 0.90, baseMouthScale * 0.85, baseMouthScale);
+          parts.mouth.rotation.z = Math.PI;
         }
 
         if (isTalking || p === "eat" || p === "drink") {
@@ -6534,14 +6924,13 @@ if (parts.handR) parts.handR.rotation.set(0, 0, 0);
           else talkWave = Math.abs(Math.sin(t * 7.2) * 0.75 + Math.sin(t * 3.1) * 0.25);
 
           if (parts.lowerJaw && parts.upperLip) {
-            parts.mouth.scale.set(isSmile ? 1.48 : 1.18, 0.52 + talkWave * 0.92, 0.90);
+            parts.mouth.scale.set(isSmile ? baseMouthScale * 1.25 : baseMouthScale, baseMouthScale * (0.48 + talkWave * 0.78), baseMouthScale * 0.85);
           } else {
-            parts.mouth.scale.y = 0.52 + talkWave * 1.30;
-            parts.mouth.scale.x = ((isSmile || isLaugh) ? 1.55 : 1.12) - talkWave * 0.12;
+            parts.mouth.scale.y = baseMouthScale * (0.48 + talkWave * 1.10);
+            parts.mouth.scale.x = baseMouthScale * (((isSmile || isLaugh) ? 1.32 : 0.98) - talkWave * 0.10);
           }
         }
       }
-
       if (parts.lowerJaw && parts.upperLip && parts.mouth) {
         const expr = (data.expression || data.expr || "normal").toLowerCase();
         const isTalking = Boolean(data.isTalking) || expr.includes("talk") || (data.pose === "talking") || (data.anim === "talking");
@@ -6617,7 +7006,7 @@ if (parts.handR) parts.handR.rotation.set(0, 0, 0);
 
         parts.lowerJaw.rotation.x = jawOpen;
         if (!data.isMonkey) {
-          parts.lowerJaw.position.y = (jawOpen <= 0.01) ? 0.004 : (-0.004 - jawOpen * 0.025);
+          parts.lowerJaw.position.y = (jawOpen <= 0.01) ? 0.001 : (-0.004 - jawOpen * 0.025);
         } else {
           parts.lowerJaw.position.y = -0.014 - jawOpen * 0.012;
         }
@@ -6626,8 +7015,10 @@ if (parts.handR) parts.handR.rotation.set(0, 0, 0);
         if (parts.innerMouth) {
           parts.innerMouth.visible = isMouthOpen;
           if (!data.isMonkey) {
-            parts.innerMouth.scale.y = 0.40 + jawOpen * 1.55;
-            parts.innerMouth.position.y = -jawOpen * 0.010;
+            // ✅ लंबाई को 1.55 से घटाकर 0.65 किया ताकि निचले होंठ से बाहर न निकले
+            parts.innerMouth.scale.y = 0.25 + jawOpen * 0.65;
+            // ✅ ऊपर (0.006) पर टिका रखा ताकि नीचे की ओर न सरके
+            parts.innerMouth.position.y = 0.006 - jawOpen * 0.004;
           } else {
             parts.innerMouth.scale.y = 0.45 + jawOpen * 0.85;
             parts.innerMouth.position.y = -0.014 - jawOpen * 0.006;
@@ -6729,17 +7120,184 @@ if (parts.handR) parts.handR.rotation.set(0, 0, 0);
           }
         }
       }
+// ऐनिमेशन को अपने-आप बंद होने से रोकें (जब तक खुद Stop/Idle न दबाएँ)
+      if (anim && anim !== "idle" && anim !== "static") data.lockedAnim = anim;
+      if ((anim === "idle" || anim === "static") && data.forceStop) {
+        data.lockedAnim = "idle";
+        data.forceStop = false;
+      }
+      const activeAnim = (data.lockedAnim && data.lockedAnim !== "idle") ? data.lockedAnim : (anim || data.anim || "idle");
+      const stateStr = `${activeAnim} ${data.anim || ""} ${data.pose || ""} ${data.expression || ""}`.toLowerCase();
 
-      if (parts.tail) parts.tail.rotation.y = Math.sin(t * (spd * 1.5)) * 0.45;
-
-      if ((data.animal === "snake" || data.animal === "cobra" || data.animal === "python") && parts.segments) {
+if ((data.animal === "snake" || data.animal === "cobra" || data.animal === "python") && parts.segments) {
         const isPython = data.animal === "python";
+        const sState = `${anim || ""} ${data.anim || ""} ${data.pose || ""} ${data.expression || ""}`.toLowerCase();
+
+        const isCoil = sState.includes("coil") || sState.includes("sit");
+        const isRun = sState.includes("run") || sState.includes("slither");
+        const isWalk = sState.includes("walk") || sState.includes("crawl");
+        const isFly = sState.includes("fly") || sState.includes("flap");
+        const isKick = sState.includes("kick");
+        const isTalk = Boolean(data.isTalking) || sState.includes("talk");
+        const beingDragged = (typeof isDraggingEntity !== "undefined" && isDraggingEntity && selectedEntity && selectedEntity.data === data);
+
+        // 1. फन (Hood) फैलाना — Coil, Run, Kick या गुस्से में
         if (!isPython && parts.hood) {
-          const expandHood = (anim === "coil" || anim === "run");
+          const expandHood = isCoil || isRun || isKick || isFly || sState.includes("angry");
           parts.hood.scale.set(expandHood ? 1.38 : 0.55, expandHood ? 1.58 : 1.25, 0.22);
           if (parts.hoodMark) parts.hoodMark.visible = expandHood;
         }
-        if (parts.tongue) parts.tongue.scale.z = 0.4 + Math.abs(Math.sin(t * 12));
+
+        // 2. जीभ लपलपाना और Talk (बात करना) पर सिर हिलाना
+        if (parts.tongue) {
+          parts.tongue.scale.z = 0.4 + Math.abs(Math.sin(t * (isTalk ? 16 : 11)));
+        }
+
+        // 3. जब उँगली से ड्रैग न हो रहा हो, तब सभी बटनों का सुरक्षित ऐनिमेशन चलाएँ (बिना छल्ले बिखेरे)
+        if (!beingDragged) {
+          const baseSpacing = isPython ? 0.092 : 0.070;
+          const baseAmp = isPython ? 0.22 : 0.15;
+
+          parts.segments.forEach((seg, i) => {
+            const ratio = i / parts.segments.length;
+            const r = (isPython ? 0.25 : 0.115) * (1 - ratio * 0.82);
+
+            if (isCoil) {
+              // 🌀 Coil / Sit: गोल कुंडली मारकर बैठना और फन ऊपर उठाना
+              const angle = i * 0.34 + Math.sin(t * 2.5) * 0.05;
+              const coilRad = 0.16 + ratio * 0.48;
+              seg.position.set(
+                Math.sin(angle) * coilRad,
+                r * 0.85 + (1 - ratio) * (isPython ? 0.18 : 0.28),
+                Math.cos(angle) * coilRad - 0.15
+              );
+              seg.rotation.y = angle;
+            } else {
+              // 🚶 Walk/Crawl, ⚡ Run/Slither, 🦅 Fly/Flap, 🐾 Idle/Breathe
+              const speed = isRun ? 10.5 : (isWalk ? 6.0 : (isFly ? 8.5 : 2.2));
+              const amp = isRun ? 0.34 : (isWalk ? 0.24 : (isFly ? 0.26 : baseAmp));
+              const wave = Math.sin(i * 0.55 - t * speed);
+
+              seg.position.x = wave * amp;
+              seg.position.z = -i * baseSpacing; // Z हमेशा मूल दूरी पर लॉक रहेगा — कभी नहीं बिखरेगा!
+              seg.position.y = isFly
+                ? (r * 0.85 + 0.35 + Math.cos(i * 0.45 - t * speed) * 0.14)
+                : (r * 0.85);
+              seg.rotation.y = Math.cos(i * 0.55 - t * speed) * 0.35;
+            }
+          });
+
+          // सिर की पोज़िशन और Talk / Kick हरकत
+          if (parts.head) {
+            if (isCoil) {
+              parts.head.position.set(0, isPython ? 0.46 : 0.68, 0.12);
+              parts.head.rotation.y = Math.sin(t * 2.5) * 0.25;
+              parts.head.rotation.x = isTalk ? Math.sin(t * 14) * 0.18 : 0;
+            } else {
+              const speed = isRun ? 10.5 : (isWalk ? 6.0 : (isFly ? 8.5 : 2.2));
+              const amp = isRun ? 0.34 : (isWalk ? 0.24 : (isFly ? 0.26 : baseAmp));
+              const lungeZ = isKick ? Math.max(0, Math.sin(t * 9)) * 0.26 : 0; // Front/Back Kick पर आगे झपटना
+
+              parts.head.position.set(
+                Math.sin(-t * speed) * (amp * 0.85),
+                (isPython ? 0.30 : 0.48) + (isFly ? 0.35 + Math.cos(-t * speed) * 0.12 : 0),
+                0.14 + lungeZ
+              );
+              parts.head.rotation.y = Math.cos(-t * speed) * 0.32;
+              parts.head.rotation.x = isTalk ? Math.sin(t * 15) * 0.20 : 0; // 🗣️ Talk पर सिर बोलने की लय में हिलेगा
+            }
+          }
+        }
+      }
+      
+      // 1. 🐟 मछली (Fish) का लचीला तैरना, गलफड़े, पंख और बोलना
+      if (parts.isFish && parts.fishSegs) {
+        const fState = `${anim || ""} ${data.anim || ""} ${data.pose || ""}`.toLowerCase();
+        const isFast = fState.includes("run") || fState.includes("fly") || fState.includes("swim");
+        const isTalk = Boolean(data.isTalking) || fState.includes("talk");
+        const spd = isFast ? 9.5 : 4.2;
+
+        // पूरा शरीर S-आकार में लहराएगा
+        parts.fishSegs.forEach((seg, i) => {
+          seg.rotation.y = Math.sin(t * spd - i * 0.65) * (isFast ? 0.28 : 0.14);
+        });
+        if (parts.tail) parts.tail.rotation.y = Math.sin(t * spd - 3.2) * (isFast ? 0.55 : 0.30);
+
+        // साइड वाले पंख (Fins) फड़फड़ाएँ
+        if (parts.sideFins) {
+          parts.sideFins.forEach((fin, idx) => {
+            fin.rotation.y = Math.sin(t * (spd * 1.4)) * 0.35 * (idx === 0 ? 1 : -1);
+          });
+        }
+        // गलफड़े (Gills) साँस लेने की तरह खुलें-बंद हों
+        if (parts.gills) {
+          const breathe = 1.0 + Math.abs(Math.sin(t * 4.5)) * 0.25;
+          parts.gills.forEach(g => { g.scale.x = breathe; });
+        }
+        // मुँह (Talk) बोलने पर खुले-बंद हो
+        if (parts.lowerJaw) {
+          parts.lowerJaw.rotation.x = isTalk ? (0.12 + Math.abs(Math.sin(t * 10)) * 0.42) : Math.abs(Math.sin(t * 2.5)) * 0.10;
+        }
+      }
+
+      // 2. 🐙 ऑक्टोपस (Octopus) के साँप जैसे 8 लचीले पैर और बोलना
+      if (parts.isOctopus && parts.tentacles) {
+        const oState = `${anim || ""} ${data.anim || ""} ${data.pose || ""}`.toLowerCase();
+        const isFast = oState.includes("run") || oState.includes("fly") || oState.includes("swim");
+        const isTalk = Boolean(data.isTalking) || oState.includes("talk");
+        const spd = isFast ? 6.5 : 2.8;
+
+        parts.tentacles.forEach(tc => {
+          tc.segs.forEach((seg, j) => {
+            const wave = Math.sin(t * spd - j * 0.55 + tc.index * 0.8);
+            seg.position.x = wave * (0.04 + j * 0.015);
+            seg.position.y = -j * 0.06 + Math.cos(t * spd - j * 0.45 + tc.index * 0.6) * (0.02 + j * 0.012);
+          });
+        });
+
+        if (parts.head) {
+          parts.head.position.y = 0.85 + Math.sin(t * spd * 0.6) * 0.06;
+        }
+        if (parts.lowerJaw) {
+          parts.lowerJaw.scale.setScalar(isTalk ? (0.9 + Math.abs(Math.sin(t * 11)) * 0.38) : 1.0);
+        }
+      }
+
+      // 3. 🐊 मगरमच्छ (Crocodile) का लचीला शरीर, पूँछ, चलना और तैरना
+      if (parts.isCroc && parts.crocSegs) {
+        const cState = `${anim || ""} ${data.anim || ""} ${data.pose || ""}`.toLowerCase();
+        const isSwim = cState.includes("fly") || cState.includes("swim");
+        const isMove = cState.includes("walk") || cState.includes("run") || isSwim;
+        const isTalk = Boolean(data.isTalking) || cState.includes("talk");
+        const spd = cState.includes("run") || isSwim ? 8.5 : (isMove ? 4.8 : 1.6);
+
+        // पूरा शरीर और पूँछ साँप की तरह लचीला लहराए
+        parts.crocSegs.forEach((seg, i) => {
+          seg.rotation.y = Math.sin(t * spd - i * 0.55) * (isSwim ? 0.22 : (isMove ? 0.12 : 0.04));
+        });
+        if (parts.crocTailSegs) {
+          parts.crocTailSegs.forEach((ts, k) => {
+            ts.rotation.y = Math.sin(t * spd - (k + 4) * 0.55) * (isSwim ? 0.36 : 0.22);
+          });
+        }
+        // पैरों को चलाने या तैरते समय शरीर से चिपकाने के लिए
+        if (parts.legs && parts.legs.length >= 4) {
+          if (isSwim) {
+            parts.legs.forEach(l => { l.rotation.x = 0.95; }); // तैरते समय पैर पीछे चिपक जाएँगे
+          } else if (isMove) {
+            const swing = Math.sin(t * spd) * 0.45;
+            parts.legs[0].rotation.x = swing;
+            parts.legs[3].rotation.x = swing;
+            parts.legs[1].rotation.x = -swing;
+            parts.legs[2].rotation.x = -swing;
+          } else {
+            parts.legs.forEach(l => { l.rotation.x = 0; });
+          }
+        }
+        // बात करने (Talk) पर निचला जबड़ा खोलना
+        if (parts.lowerJaw) {
+          parts.lowerJaw.rotation.x = isTalk ? (0.10 + Math.abs(Math.sin(t * 9.5)) * 0.38) : 0;
+        }
       }
 
       if (parts.isPenguin && parts.wingL && parts.wingR) {
@@ -6802,16 +7360,137 @@ if (parts.handR) parts.handR.rotation.set(0, 0, 0);
         }
         if (parts.jaw && mj.tailJaw) parts.jaw.rotation.x = Math.max(0, mj.tailJaw * deg);
       }
-      ["wristLX", "wristLY", "wristRX", "wristRY"].forEach(k => {
-    const inp = document.getElementById("joint-" + k);
-    const lbl = document.getElementById("val-" + k);
-    if (inp) inp.value = 0;
-    if (lbl) lbl.textContent = "0°";
-    if (typeof selectedEntity !== "undefined" && selectedEntity && selectedEntity.data && selectedEntity.data.manualJoints) {
-      selectedEntity.data.manualJoints[k] = 0;
-    }
-  });
-    } else if (data.kind === "vehicle") {
+      
+       // 🐒 बंदर (Monkey) — सटीक ऊँचाई और चारों पैरों के असली कोण वाला ऐनिमेशन
+      const isMonkeyRig = Boolean(
+        parts.isMonkey ||
+        (data && (data.isMonkey || data.animal === "monkey" || data.charType === "monkey" || data.type === "monkey"))
+      );
+
+      if (isMonkeyRig && parts.armL && parts.armR && parts.legL && parts.legR) {
+      if (parts.waistPivot) parts.waistPivot.rotation.set(1.55, 0, 0);
+        if (parts.head) parts.head.rotation.set(-1.28, 0, 0);
+        if (parts.armL) parts.armL.rotation.set(-1.55, 0, 0.1);
+        if (parts.armR) parts.armR.rotation.set(-1.55, 0, -0.1);
+        const mState = `${anim || ""} ${data.anim || ""} ${data.pose || ""} ${data.lockedAnim || ""}`.toLowerCase();
+        const stance = data.monkeyStance || ((mState.includes("crawl") || mState.includes("walk")) ? "quad" : "bipedal");
+        const isRun = mState.includes("run") || mState.includes("slither");
+        const isWalk = mState.includes("walk") || mState.includes("crawl");
+        const isJump = mState.includes("fly") || mState.includes("jump");
+        const isSit = mState.includes("sit");
+        const isTalk = Boolean(data.isTalking) || mState.includes("talk");
+
+        const { armL, armR, elbowL, elbowR, legL, legR, kneeL, kneeR, waistPivot, head, tail } = parts;
+        const rootObj = parts.bodyRoot || (waistPivot ? waistPivot.parent : null);
+
+        if (stance === "quad") {
+          // ==================================================
+          // 🐒 मोड 1: चारों हाथ-पैरों पर असली बंदर की तरह चलना/दौड़ना
+          // ==================================================
+          const speed = isRun ? 11.5 : (isWalk ? 6.8 : 2.2);
+          const cycle = t * speed;
+          const swing = isRun ? 0.65 : (isWalk ? 0.48 : 0.03);
+
+          // 1. ऊँचाई (-0.24) रखने पर कंधे और कूल्हे दोनों ज़मीन से ~0.52 की बराबर ऊँचाई पर रहेंगे
+          if (rootObj) {
+            rootObj.position.y = -0.24 + ((isWalk || isRun) ? Math.abs(Math.sin(cycle)) * 0.05 : 0);
+          }
+
+          // 2. कमर को पूरा 89° (1.55 rad) आगे झुकाएँ ताकि पीठ ज़मीन के बिल्कुल समानांतर रहे
+          if (waistPivot) {
+            waistPivot.rotation.set(1.55, 0, (isWalk || isRun) ? Math.sin(cycle) * 0.05 : 0);
+          }
+
+          // 3. सिर को ऊपर उठाएँ (-1.28 rad) ताकि बंदर सामने देखे
+          if (head) {
+            head.rotation.set(-1.28 + (isTalk ? Math.sin(t * 14) * 0.14 : 0), 0, 0);
+          }
+
+          // 4. आगे के दोनों हाथ (-1.55 rad) बिल्कुल लंबवत ज़मीन पर टिकाकर चलाएँ
+          if (isRun) {
+            const fSwing = Math.sin(cycle) * swing;
+            const bSwing = Math.sin(cycle - 0.85) * swing;
+
+            armL.rotation.set(-1.55 + fSwing, 0, 0.10);
+            armR.rotation.set(-1.55 + fSwing * 0.88, 0, -0.10);
+            if (elbowL) elbowL.rotation.x = -0.08 - Math.max(0, -fSwing) * 0.45;
+            if (elbowR) elbowR.rotation.x = -0.08 - Math.max(0, -fSwing) * 0.45;
+
+            legL.rotation.set(-0.55 + bSwing, 0, 0);
+            legR.rotation.set(-0.55 + bSwing * 0.88, 0, 0);
+            if (kneeL) kneeL.rotation.x = 0.85 + Math.max(0, -bSwing) * 0.55;
+            if (kneeR) kneeR.rotation.x = 0.85 + Math.max(0, -bSwing) * 0.55;
+          } else {
+            const s = Math.sin(cycle) * swing;
+            armL.rotation.set(-1.55 + s, 0, 0.10);
+            armR.rotation.set(-1.55 - s, 0, -0.10);
+            if (elbowL) elbowL.rotation.x = -0.08 - Math.max(0, -s) * 0.42;
+            if (elbowR) elbowR.rotation.x = -0.08 - Math.max(0, s) * 0.42;
+
+            legL.rotation.set(-0.55 - s, 0, 0);
+            legR.rotation.set(-0.55 + s, 0, 0);
+            if (kneeL) kneeL.rotation.x = 0.85 + Math.max(0, s) * 0.50;
+            if (kneeR) kneeR.rotation.x = 0.85 + Math.max(0, -s) * 0.50;
+          }
+
+          if (tail) {
+            tail.rotation.set(0.35, Math.sin(cycle) * 0.45, 0);
+          }
+        
+        } else {
+          // ==================================================
+          // 🧍 मोड 2: दो पैरों पर सीधा खड़ा होकर (2-Leg Walk / Run)
+          // ==================================================
+          const speed = isRun ? 10.5 : (isWalk ? 6.2 : 2.2);
+          const cycle = t * speed;
+          const swing = isRun ? 0.78 : (isWalk ? 0.48 : 0.03);
+
+          if (rootObj) {
+            rootObj.position.y = isSit ? -0.28 : (isJump ? 0.32 + Math.sin(t * 6) * 0.12 : ((isWalk || isRun) ? Math.abs(Math.cos(cycle)) * 0.035 : 0));
+          }
+          if (waistPivot) {
+            waistPivot.rotation.set(isSit ? 0.15 : (isRun ? 0.22 : 0.08), 0, (isWalk || isRun) ? Math.sin(cycle) * 0.04 : 0);
+          }
+          if (head) {
+            head.rotation.set(isTalk ? Math.sin(t * 14) * 0.14 : 0, 0, 0);
+          }
+
+          if (isSit) {
+            legL.rotation.set(-1.35, 0, 0); legR.rotation.set(-1.35, 0, 0);
+            if (kneeL) kneeL.rotation.x = 1.45; if (kneeR) kneeR.rotation.x = 1.45;
+            armL.rotation.set(-0.25, 0, 0.22); armR.rotation.set(-0.25, 0, -0.22);
+            if (elbowL) elbowL.rotation.x = -0.45; if (elbowR) elbowR.rotation.x = -0.45;
+          } else {
+            const s = Math.sin(cycle) * swing;
+            legL.rotation.set(s, 0, 0);
+            legR.rotation.set(-s, 0, 0);
+            if (kneeL) kneeL.rotation.x = (isWalk || isRun) ? Math.max(0, -s) * 0.85 : 0.08;
+            if (kneeR) kneeR.rotation.x = (isWalk || isRun) ? Math.max(0, s) * 0.85 : 0.08;
+
+            armL.rotation.set(-s * 0.85, 0, 0.24);
+            armR.rotation.set(s * 0.85, 0, -0.24);
+            if (elbowL) elbowL.rotation.x = isRun ? -0.65 : -0.22;
+            if (elbowR) elbowR.rotation.x = isRun ? -0.65 : -0.22;
+          }
+
+          if (tail) {
+            tail.rotation.set(0, Math.sin(cycle) * 0.35, 0);
+          }
+        }
+      }
+      console.log("MONKEY CHECK:", {
+  isMonkey: data.isMonkey,
+  animal: data.animal,
+  charType: data.charType,
+  stance: data.monkeyStance,
+  anim: anim,
+  dataAnim: data.anim,
+  hasArmL: !!parts.armL,
+  hasLegL: !!parts.legL,
+  hasWaist: !!parts.waistPivot
+});
+
+       } else if (data.kind === "vehicle") {
       if (parts.mainRotor) parts.mainRotor.rotation.y += 0.38;
       if (parts.tailRotor) parts.tailRotor.rotation.x += 0.55;
 
@@ -9045,7 +9724,7 @@ function setCharacterFist(entity, side, closeFist) {
 
   // 1. चारों उंगलियों के पहले जोड़ को मोड़ें / खोलें
   (entity.parts["fingers" + side] || []).forEach(f => {
-    f.rotation.z = closeFist ? (sign * -1.22) : (sign * -0.10);
+    f.rotation.z = closeFist ? (sign * -1.55) : (sign * -0.05);
   });
 
   // 2. चारों उंगलियों के दूसरे जोड़ (बीच वाले पोर) को मोड़ें / खोलें
@@ -9088,36 +9767,100 @@ document.addEventListener("click", function(e) {
   setCharacterFist(selectedEntity, side, nextState);
   gBtn.classList.toggle("active", nextState);
 });
+
 // =========================================================
-// 🔥 BLAZING 3D FIRE FX (सेलेक्टेड कैरेक्टर या किसी भी वस्तु पर दहकती आग)
+// 🔥💨 REALISTIC 3D FLAME + SMOKE FX (नीचे फैली आग, ऊपर नुकीली लपट और हल्का काला धुआँ)
 // =========================================================
 (function() {
-  const activeFires = []; // सीन में जल रही सभी आग की लिस्ट
-  let fireSpriteTex = null;
+  const activeFires = [];
+  let flameTongueTex = null;
+  let sparkTex = null;
+  let smokeTex = null;
 
-  // 1. दहकती लपट और चिंगारी का चमकदार ग्रेडिएंट टेक्सचर
-  function getFireTexture() {
-    if (fireSpriteTex) return fireSpriteTex;
+  // 1. असली नुकीली लपट का टेक्सचर
+  function getFlameTongueTexture() {
+    if (flameTongueTex) return flameTongueTex;
     const canvas = document.createElement("canvas");
-    canvas.width = 64;
-    canvas.height = 64;
+    canvas.width = 128;
+    canvas.height = 192;
     const ctx = canvas.getContext("2d");
 
-    const grad = ctx.createRadialGradient(32, 36, 2, 32, 32, 30);
-    grad.addColorStop(0.00, "rgba(255, 255, 230, 1)");   // बीच में सफ़ेद-पीली तेज़ लौ
-    grad.addColorStop(0.28, "rgba(255, 200, 40, 0.95)"); // सुनहरी पीली आग
-    grad.addColorStop(0.62, "rgba(249, 115, 22, 0.72)"); // गहरा नारंगी शोला
-    grad.addColorStop(0.88, "rgba(185, 28, 28, 0.25)");  // लाल किनारा
-    grad.addColorStop(1.00, "rgba(0, 0, 0, 0)");
+    ctx.clearRect(0, 0, 128, 192);
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(64, 180);
+    ctx.bezierCurveTo(18, 175, 14, 118, 42, 74);
+    ctx.bezierCurveTo(54, 52, 58, 28, 64, 10);
+    ctx.bezierCurveTo(70, 28, 76, 54, 88, 76);
+    ctx.bezierCurveTo(114, 118, 110, 175, 64, 180);
+    ctx.closePath();
 
+    const grad = ctx.createLinearGradient(64, 182, 64, 10);
+    grad.addColorStop(0.00, "rgba(255, 255, 220, 1.0)");
+    grad.addColorStop(0.24, "rgba(255, 210, 45, 0.95)");
+    grad.addColorStop(0.55, "rgba(249, 115, 22, 0.80)");
+    grad.addColorStop(0.84, "rgba(185, 28, 28, 0.42)");
+    grad.addColorStop(1.00, "rgba(120, 10, 10, 0.0)");
     ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, 64, 64);
+    ctx.shadowColor = "rgba(255, 100, 0, 0.85)";
+    ctx.shadowBlur = 14;
+    ctx.fill();
+    ctx.restore();
 
-    fireSpriteTex = new THREE.CanvasTexture(canvas);
-    return fireSpriteTex;
+    ctx.beginPath();
+    ctx.moveTo(64, 172);
+    ctx.bezierCurveTo(40, 168, 38, 132, 54, 96);
+    ctx.bezierCurveTo(60, 82, 62, 70, 64, 58);
+    ctx.bezierCurveTo(66, 70, 68, 82, 74, 96);
+    ctx.bezierCurveTo(90, 132, 88, 168, 64, 172);
+    ctx.closePath();
+    const coreGrad = ctx.createLinearGradient(64, 172, 64, 58);
+    coreGrad.addColorStop(0.0, "rgba(255, 255, 255, 0.95)");
+    coreGrad.addColorStop(0.6, "rgba(255, 230, 110, 0.70)");
+    coreGrad.addColorStop(1.0, "rgba(255, 150, 20, 0.0)");
+    ctx.fillStyle = coreGrad;
+    ctx.fill();
+
+    flameTongueTex = new THREE.CanvasTexture(canvas);
+    return flameTongueTex;
   }
 
-  // 2. सेलेक्टेड ऑब्जेक्ट का वास्तविक आकार (Bounding Box) नापना ताकि आग पूरे शरीर/वस्तु को घेरे
+  // 2. छोटी चिंगारी का टेक्सचर
+  function getSparkTexture() {
+    if (sparkTex) return sparkTex;
+    const canvas = document.createElement("canvas");
+    canvas.width = 32;
+    canvas.height = 32;
+    const ctx = canvas.getContext("2d");
+    const g = ctx.createRadialGradient(16, 16, 1, 16, 16, 15);
+    g.addColorStop(0.0, "rgba(255, 255, 210, 1)");
+    g.addColorStop(0.4, "rgba(255, 180, 40, 0.85)");
+    g.addColorStop(1.0, "rgba(0, 0, 0, 0)");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, 32, 32);
+    sparkTex = new THREE.CanvasTexture(canvas);
+    return sparkTex;
+  }
+
+  // 3. हल्के काले/भूरे धुएँ (Soft Smoke) का टेक्सचर
+  function getSmokeTexture() {
+    if (smokeTex) return smokeTex;
+    const canvas = document.createElement("canvas");
+    canvas.width = 128;
+    canvas.height = 128;
+    const ctx = canvas.getContext("2d");
+    const g = ctx.createRadialGradient(64, 64, 8, 64, 64, 60);
+    g.addColorStop(0.00, "rgba(35, 35, 38, 0.55)");  // बीच में हल्का गहरा धुआँ
+    g.addColorStop(0.45, "rgba(45, 42, 40, 0.30)");
+    g.addColorStop(0.78, "rgba(55, 50, 48, 0.08)");
+    g.addColorStop(1.00, "rgba(0, 0, 0, 0.0)");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, 128, 128);
+    smokeTex = new THREE.CanvasTexture(canvas);
+    return smokeTex;
+  }
+
+  // 4. सेलेक्टेड ऑब्जेक्ट का वास्तविक आकार नापना
   function measureTargetBounds(targetObj) {
     const box = new THREE.Box3().setFromObject(targetObj);
     const size = new THREE.Vector3();
@@ -9127,25 +9870,26 @@ document.addEventListener("click", function(e) {
       box.getCenter(center);
       targetObj.worldToLocal(center);
       return {
-        width: Math.max(0.28, Math.min(size.x, 3.5)),
-        height: Math.max(0.35, Math.min(size.y, 4.0)),
-        depth: Math.max(0.28, Math.min(size.z, 3.5)),
+        width: Math.max(0.32, Math.min(size.x, 3.5)),
+        height: Math.max(0.40, Math.min(size.y, 4.0)),
+        depth: Math.max(0.32, Math.min(size.z, 3.5)),
+        baseY: center.y - Math.max(0.40, Math.min(size.y, 4.0)) * 0.48,
         centerY: center.y
       };
     }
-    return { width: 0.45, height: 1.55, depth: 0.45, centerY: 0.75 };
+    return { width: 0.48, height: 1.55, depth: 0.48, baseY: 0.02, centerY: 0.75 };
   }
 
-  // 3. किसी भी चुनी हुई वस्तु या कैरेक्टर पर दहकती आग लगाना / बुझाना (Toggle)
+  // 5. आग + धुआँ लगाना / बुझाना (Toggle)
   function toggleFireOnObject(targetObj) {
     if (!targetObj) return;
 
-    // अगर इस वस्तु पर पहले से आग लगी है, तो बुझा दें
     const existingIdx = activeFires.findIndex(f => f.target === targetObj);
     if (existingIdx !== -1) {
       const old = activeFires[existingIdx];
       if (old.group.parent) old.group.parent.remove(old.group);
-      old.flameGeo.dispose();
+      old.flames.forEach(fl => fl.sprite.material.dispose());
+      old.smokes.forEach(sm => sm.sprite.material.dispose());
       old.emberGeo.dispose();
       activeFires.splice(existingIdx, 1);
       return false;
@@ -9155,104 +9899,107 @@ document.addEventListener("click", function(e) {
     const fireGroup = new THREE.Group();
     fireGroup.name = "blazingFireGroup";
 
-    const tex = getFireTexture();
-
-    // A. मुख्य दहकती लपटें (180 Additive Glowing Flame Particles)
-    const flameCount = 180;
-    const flameGeo = new THREE.BufferGeometry();
-    const flamePos = new Float32Array(flameCount * 3);
-    const flameColors = new Float32Array(flameCount * 3);
-    const flameMeta = [];
-
-    for (let i = 0; i < flameCount; i++) {
+    // A. 38 नुकीली व लहराती हुई असली लपटें
+    const fTex = getFlameTongueTexture();
+    const flames = [];
+    for (let i = 0; i < 38; i++) {
+      const mat = new THREE.SpriteMaterial({
+        map: fTex,
+        transparent: true,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+        opacity: 0.9
+      });
+      const sprite = new THREE.Sprite(mat);
       const angle = Math.random() * Math.PI * 2;
-      const radX = (0.15 + Math.random() * 0.42) * bounds.width;
-      const radZ = (0.15 + Math.random() * 0.42) * bounds.depth;
-      const startY = (bounds.centerY - bounds.height * 0.45) + Math.random() * (bounds.height * 0.85);
+      const radSpread = 0.25 + Math.random() * 0.55;
 
-      flamePos[i * 3]     = Math.cos(angle) * radX;
-      flamePos[i * 3 + 1] = startY;
-      flamePos[i * 3 + 2] = Math.sin(angle) * radZ;
-
-      // पीले से गहरे नारंगी-लाल का दहकता रंग
-      const heat = Math.random();
-      flameColors[i * 3]     = 1.0;
-      flameColors[i * 3 + 1] = 0.35 + heat * 0.60;
-      flameColors[i * 3 + 2] = heat * 0.18;
-
-      flameMeta.push({
-        baseX: flamePos[i * 3],
-        baseZ: flamePos[i * 3 + 2],
-        minY: bounds.centerY - bounds.height * 0.45,
-        maxY: bounds.centerY + bounds.height * 0.68,
-        speed: 0.018 + Math.random() * 0.024,
+      fireGroup.add(sprite);
+      flames.push({
+        sprite,
+        angle,
+        radX: radSpread * bounds.width * 0.65,
+        radZ: radSpread * bounds.depth * 0.65,
+        baseScaleW: bounds.width * (0.35 + Math.random() * 0.35),
+        baseScaleH: bounds.height * (0.42 + Math.random() * 0.42),
+        life: Math.random(),
+        speed: 0.012 + Math.random() * 0.014,
+        swayFreq: 2.5 + Math.random() * 2.5,
+        swayAmp: (0.04 + Math.random() * 0.06) * bounds.width,
         phase: Math.random() * Math.PI * 2
       });
     }
 
-    flameGeo.setAttribute("position", new THREE.BufferAttribute(flamePos, 3));
-    flameGeo.setAttribute("color", new THREE.BufferAttribute(flameColors, 3));
+    // B. 18 ऊपर उठता हुआ हल्का काला धुआँ (Soft Rising Smoke)
+    const sTex = getSmokeTexture();
+    const smokes = [];
+    for (let i = 0; i < 18; i++) {
+      const mat = new THREE.SpriteMaterial({
+        map: sTex,
+        transparent: true,
+        blending: THREE.NormalBlending, // ✅ काले धुएँ के लिए NormalBlending ज़रूरी है
+        depthWrite: false,
+        opacity: 0.0
+      });
+      const sprite = new THREE.Sprite(mat);
+      fireGroup.add(sprite);
 
-    const flameMat = new THREE.PointsMaterial({
-      size: Math.max(0.24, bounds.width * 0.62),
-      map: tex,
-      vertexColors: true,
-      transparent: true,
-      opacity: 0.92,
-      blending: THREE.AdditiveBlending, // दहकती चमक के लिए Additive Blending
-      depthWrite: false
-    });
-
-    const flamePoints = new THREE.Points(flameGeo, flameMat);
-    fireGroup.add(flamePoints);
-
-    // B. ऊपर उठती दहकती चिंगारियां (75 Glowing Sparks / Embers)
-    const emberCount = 75;
-    const emberGeo = new THREE.BufferGeometry();
-    const emberPos = new Float32Array(emberCount * 3);
-    const emberMeta = [];
-
-    for (let i = 0; i < emberCount; i++) {
-      emberPos[i * 3]     = (Math.random() - 0.5) * bounds.width * 1.1;
-      emberPos[i * 3 + 1] = bounds.centerY + Math.random() * bounds.height * 0.8;
-      emberPos[i * 3 + 2] = (Math.random() - 0.5) * bounds.depth * 1.1;
-
-      emberMeta.push({
-        vx: (Math.random() - 0.5) * 0.012,
-        vy: 0.022 + Math.random() * 0.025,
-        vz: (Math.random() - 0.5) * 0.012,
-        minY: bounds.centerY - bounds.height * 0.2,
-        maxY: bounds.centerY + bounds.height * 1.25
+      smokes.push({
+        sprite,
+        life: Math.random(),
+        speed: 0.006 + Math.random() * 0.006, // आग से थोड़ा धीमे उठता है
+        offsetX: (Math.random() - 0.5) * bounds.width * 0.45,
+        offsetZ: (Math.random() - 0.5) * bounds.depth * 0.45,
+        driftX: (Math.random() - 0.5) * 0.35 * bounds.width, // हवा में हल्का दाएँ-बाएँ बहना
+        baseSize: bounds.width * (0.55 + Math.random() * 0.35),
+        rotSpeed: (Math.random() - 0.5) * 0.015,
+        phase: Math.random() * Math.PI * 2
       });
     }
 
+    // C. 70 उड़ती हुई चिंगारियाँ
+    const emberCount = 70;
+    const emberGeo = new THREE.BufferGeometry();
+    const emberPos = new Float32Array(emberCount * 3);
+    const emberMeta = [];
+    for (let i = 0; i < emberCount; i++) {
+      emberPos[i * 3]     = (Math.random() - 0.5) * bounds.width * 1.1;
+      emberPos[i * 3 + 1] = bounds.baseY + Math.random() * bounds.height * 1.1;
+      emberPos[i * 3 + 2] = (Math.random() - 0.5) * bounds.depth * 1.1;
+
+      emberMeta.push({
+        vx: (Math.random() - 0.5) * 0.014,
+        vy: 0.022 + Math.random() * 0.028,
+        vz: (Math.random() - 0.5) * 0.014,
+        minY: bounds.baseY,
+        maxY: bounds.baseY + bounds.height * 1.55
+      });
+    }
     emberGeo.setAttribute("position", new THREE.BufferAttribute(emberPos, 3));
     const emberMat = new THREE.PointsMaterial({
-      color: 0xffedd5,
+      color: 0xffe4b5,
       size: 0.055,
-      map: tex,
+      map: getSparkTexture(),
       transparent: true,
       opacity: 0.95,
       blending: THREE.AdditiveBlending,
       depthWrite: false
     });
+    fireGroup.add(new THREE.Points(emberGeo, emberMat));
 
-    const emberPoints = new THREE.Points(emberGeo, emberMat);
-    fireGroup.add(emberPoints);
-
-    // C. लपलपाती हुई नारंगी-लाल रोशनी (Flickering PointLight)
-    const fireLight = new THREE.PointLight(0xff5500, 3.2, 5.5);
-    fireLight.position.set(0, bounds.centerY + 0.15, 0.15);
+    // D. लपलपाती नारंगी-लाल रोशनी
+    const fireLight = new THREE.PointLight(0xff5500, 3.0, 5.5);
+    fireLight.position.set(0, bounds.centerY, 0.18);
     fireGroup.add(fireLight);
 
-    // आग को सीधे चुने हुए ऑब्जेक्ट के अंदर जोड़ें ताकि चलने-हिलने पर आग साथ चले
     targetObj.add(fireGroup);
 
     activeFires.push({
       target: targetObj,
       group: fireGroup,
-      flameGeo,
-      flameMeta,
+      bounds,
+      flames,
+      smokes,
       emberGeo,
       emberMeta,
       light: fireLight,
@@ -9262,20 +10009,16 @@ document.addEventListener("click", function(e) {
     return true;
   }
 
-  // 4. बटन क्लिक हैंडलर (किसी भी सेलेक्टेड कैरेक्टर या 3D प्रॉप्स को पहचानना)
+  // 6. बटन क्लिक हैंडलर (पहले वाला ही)
   document.addEventListener("click", function(e) {
-    // 🔥 सेलेक्टेड पर आग लगाएँ / बुझाएँ
     if (e.target.closest("#igniteSelectedBtn")) {
       let targetObj = null;
-
       if (typeof selectedEntity !== "undefined" && selectedEntity) {
         targetObj = selectedEntity.group || selectedEntity.mesh || (selectedEntity.isObject3D ? selectedEntity : null);
       }
-      // यदि TransformControls से कोई अन्य वस्तु (पेड़, घर, पत्थर आदि) चुनी गई है
       if (!targetObj && typeof transformControls !== "undefined" && transformControls && transformControls.object) {
         targetObj = transformControls.object;
       }
-
       if (!targetObj) {
         return alert("कृपया पहले किसी कैरेक्टर या वस्तु पर टैप करके चुनें!");
       }
@@ -9288,12 +10031,12 @@ document.addEventListener("click", function(e) {
       return;
     }
 
-    // 💧 सीन की सारी आग एक साथ बुझाएँ
     if (e.target.closest("#extinguishAllBtn")) {
       while (activeFires.length > 0) {
         const f = activeFires.pop();
         if (f.group.parent) f.group.parent.remove(f.group);
-        f.flameGeo.dispose();
+        f.flames.forEach(fl => fl.sprite.material.dispose());
+        f.smokes.forEach(sm => sm.sprite.material.dispose());
         f.emberGeo.dispose();
       }
       const btn = document.getElementById("igniteSelectedBtn");
@@ -9301,64 +10044,98 @@ document.addEventListener("click", function(e) {
     }
   });
 
-  // 5. 60 FPS दहकती आग का एनिमेशन लूप
-  function animateBlazingFires() {
-    requestAnimationFrame(animateBlazingFires);
+  // 7. 60 FPS एनिमेशन लूप (आग + धुआँ + चिंगारी)
+  function animateRealisticFires() {
+    requestAnimationFrame(animateRealisticFires);
     if (activeFires.length === 0) return;
 
     for (let f = activeFires.length - 1; f >= 0; f--) {
       const fire = activeFires[f];
-
-      // अगर ऑब्जेक्ट डिलीट हो गया है तो आग भी साफ करें
       if (!fire.target || !fire.target.parent) {
         activeFires.splice(f, 1);
         continue;
       }
 
-      fire.time += 0.09;
+      fire.time += 0.08;
+      const b = fire.bounds;
 
-      // लपटों को ऊपर उठाना और दाएँ-बाएँ लपलपाना
-      const fPos = fire.flameGeo.attributes.position.array;
-      for (let i = 0; i < fire.flameMeta.length; i++) {
-        const m = fire.flameMeta[i];
-        fPos[i * 3 + 1] += m.speed;
+      // A. लपटें
+      for (let i = 0; i < fire.flames.length; i++) {
+        const fl = fire.flames[i];
+        fl.life += fl.speed;
+        if (fl.life >= 1.0) {
+          fl.life = 0;
+          fl.angle = Math.random() * Math.PI * 2;
+        }
 
-        // ऊपर जाते-जाते लपटें पतली होकर अंदर सिमटेंगी (असली आग का शंकु आकार)
-        const progress = Math.max(0, Math.min(1, (fPos[i * 3 + 1] - m.minY) / (m.maxY - m.minY)));
-        const taper = 1.0 - progress * 0.65;
-        const flickerX = Math.sin(fire.time * 1.8 + m.phase) * 0.035 * progress;
-        const flickerZ = Math.cos(fire.time * 1.5 + m.phase) * 0.035 * progress;
+        const p = fl.life;
+        const coneTaper = 1.0 - p * 0.78;
+        const swayX = Math.sin(fire.time * fl.swayFreq + fl.phase) * fl.swayAmp * (0.2 + p);
+        const swayZ = Math.cos(fire.time * (fl.swayFreq * 0.85) + fl.phase) * fl.swayAmp * 0.6 * (0.2 + p);
 
-        fPos[i * 3]     = m.baseX * taper + flickerX;
-        fPos[i * 3 + 2] = m.baseZ * taper + flickerZ;
+        fl.sprite.position.set(
+          Math.cos(fl.angle) * fl.radX * coneTaper + swayX,
+          b.baseY + p * (b.height * 1.18),
+          Math.sin(fl.angle) * fl.radZ * coneTaper + swayZ
+        );
+        fl.sprite.scale.set(
+          fl.baseScaleW * (1.0 - p * 0.68),
+          fl.baseScaleH * (0.75 + Math.sin(p * Math.PI) * 0.55),
+          1
+        );
+        fl.sprite.material.rotation = Math.sin(fire.time * 2.2 + fl.phase) * 0.28 * (0.3 + p);
+        fl.sprite.material.opacity = (p < 0.15) ? (p / 0.15) * 0.92 : Math.max(0, (1.0 - p) * 0.95);
+      }
 
-        if (fPos[i * 3 + 1] > m.maxY) {
-          fPos[i * 3 + 1] = m.minY;
+      // B. हल्का उठता हुआ काला धुआँ (लपटों की नोक से शुरू होकर ऊपर चौड़ा होता हुआ)
+      for (let i = 0; i < fire.smokes.length; i++) {
+        const sm = fire.smokes[i];
+        sm.life += sm.speed;
+        if (sm.life >= 1.0) sm.life = 0;
+
+        const p = sm.life;
+        const startY = b.baseY + b.height * 0.75; // लपटों के ऊपरी हिस्से से शुरू
+        const riseY = startY + p * (b.height * 1.65);
+        const waveX = Math.sin(fire.time * 1.2 + sm.phase) * 0.12 * b.width * p;
+
+        sm.sprite.position.set(
+          sm.offsetX + sm.driftX * p + waveX,
+          riseY,
+          sm.offsetZ + Math.cos(fire.time * 0.9 + sm.phase) * 0.08 * b.depth * p
+        );
+
+        // ऊपर जाते-जाते धुआँ बड़ा और चौड़ा होकर फैलेगा
+        const sSize = sm.baseSize * (0.8 + p * 1.9);
+        sm.sprite.scale.set(sSize, sSize, 1);
+        sm.sprite.material.rotation += sm.rotSpeed;
+
+        // शुरू में धीरे-धीरे दिखे और ऊपर हवा में हल्का होकर गायब हो जाए
+        if (p < 0.2) {
+          sm.sprite.material.opacity = (p / 0.2) * 0.42;
+        } else {
+          sm.sprite.material.opacity = Math.max(0, (1.0 - p) * 0.42);
         }
       }
-      fire.flameGeo.attributes.position.needsUpdate = true;
 
-      // उड़ती हुई चिंगारियां अपडेट करें
+      // C. चिंगारियाँ
       const ePos = fire.emberGeo.attributes.position.array;
       for (let i = 0; i < fire.emberMeta.length; i++) {
         const em = fire.emberMeta[i];
-        ePos[i * 3]     += em.vx + Math.sin(fire.time + i) * 0.004;
+        ePos[i * 3]     += em.vx + Math.sin(fire.time * 1.4 + i) * 0.005;
         ePos[i * 3 + 1] += em.vy;
         ePos[i * 3 + 2] += em.vz;
-
-        if (ePos[i * 3 + 1] > em.maxY) {
-          ePos[i * 3 + 1] = em.minY;
-        }
+        if (ePos[i * 3 + 1] > em.maxY) ePos[i * 3 + 1] = em.minY;
       }
       fire.emberGeo.attributes.position.needsUpdate = true;
 
-      // दहकती रोशनी की चमक कम-ज़्यादा करना (Realistic Fire Flicker)
-      fire.light.intensity = 2.6 + Math.sin(fire.time * 3.5) * 0.75 + Math.cos(fire.time * 7.2) * 0.4;
+      // D. लपलपाती रोशनी
+      fire.light.intensity = 2.5 + Math.sin(fire.time * 3.8) * 0.7 + Math.cos(fire.time * 7.5) * 0.35;
     }
   }
 
-  animateBlazingFires();
+  animateRealisticFires();
 })();
+
 // =========================================================
 // 🌊 भरी हुई गहरी नीली नदी और ऊपर उठी हुई 3D लहरें (Solid Water + Waves)
 // =========================================================
@@ -9540,6 +10317,561 @@ document.addEventListener("click", function(e) {
 
   animateSolidRiver();
 })();
+// 🖼️ PNG Upload (हाथ और ग्राउंड + Z और Y रोटेशन + 1-क्लिक रीसेट)
+(function setupPngHandPropUI() {
+  let currentPngMesh = null;
+
+  function getActiveCharacter() {
+    return window.selectedEntity || window.activeEntity || (typeof selectedEntity !== "undefined" ? selectedEntity : null);
+  }
+
+  function updatePngTransform() {
+    const rotSlider  = document.getElementById("pngRotZ");
+    const rotLabel   = document.getElementById("pngRotVal");
+    const rotYSlider = document.getElementById("pngRotY");
+    const rotYLabel  = document.getElementById("pngRotYVal");
+
+    let rz = parseFloat(rotSlider?.value) || 0;
+    let ry = parseFloat(rotYSlider?.value) || 0;
+
+    // 🧲 मैग्नेट स्नैप: 0° के पास आते ही अपने आप सीधा
+    if (Math.abs(rz) < 0.06) {
+      rz = 0;
+      if (rotSlider) rotSlider.value = 0;
+    }
+    if (Math.abs(ry) < 0.06) {
+      ry = 0;
+      if (rotYSlider) rotYSlider.value = 0;
+    }
+
+    if (rotLabel)  rotLabel.textContent  = Math.round((rz * 180) / Math.PI) + "°";
+    if (rotYLabel) rotYLabel.textContent = Math.round((ry * 180) / Math.PI) + "°";
+
+    if (!currentPngMesh) return;
+    const mode = document.getElementById("pngHandSide")?.value || "ground";
+    const s  = parseFloat(document.getElementById("pngScale")?.value) || 1.0;
+    const px = parseFloat(document.getElementById("pngPosX")?.value) || 0;
+    const py = parseFloat(document.getElementById("pngPosY")?.value) || 0;
+    const pz = parseFloat(document.getElementById("pngPosZ")?.value) || 0;
+
+    currentPngMesh.scale.set(s, s, 1);
+
+    if (mode === "ground") {
+      currentPngMesh.position.set(px, py, pz);
+      currentPngMesh.rotation.set(0, ry, rz);
+    } else {
+      currentPngMesh.position.set(px * 0.15, py * 0.25, pz * 0.15);
+      currentPngMesh.rotation.set(0, (Math.PI / 2) + ry, rz);
+    }
+  }
+
+  // Z-Axis रीसेट बटन
+  document.getElementById("pngResetRotBtn")?.addEventListener("click", () => {
+    const el = document.getElementById("pngRotZ");
+    if (el) el.value = 0;
+    updatePngTransform();
+  });
+
+  // ✅ Y-Axis (गोल घुमाएँ) रीसेट बटन
+  document.getElementById("pngResetRotYBtn")?.addEventListener("click", () => {
+    const el = document.getElementById("pngRotY");
+    if (el) el.value = 0;
+    updatePngTransform();
+  });
+
+  // सब रीसेट बटन
+  document.getElementById("pngResetAllBtn")?.addEventListener("click", () => {
+    if (document.getElementById("pngScale")) document.getElementById("pngScale").value = 1.0;
+    if (document.getElementById("pngRotZ"))  document.getElementById("pngRotZ").value  = 0;
+    if (document.getElementById("pngRotY"))  document.getElementById("pngRotY").value  = 0;
+    if (document.getElementById("pngPosX"))  document.getElementById("pngPosX").value  = 0;
+    if (document.getElementById("pngPosY"))  document.getElementById("pngPosY").value  = 0.5;
+    if (document.getElementById("pngPosZ"))  document.getElementById("pngPosZ").value  = 0;
+    updatePngTransform();
+  });
+
+  // PNG अपलोड
+  const fileInput = document.getElementById("pngFileInput");
+  if (fileInput) {
+    fileInput.addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      const mode = document.getElementById("pngHandSide")?.value || "ground";
+      let parentObj = null;
+
+      if (mode === "ground") {
+        parentObj = (typeof scene !== "undefined") ? scene : window.scene;
+        if (!parentObj) { alert("scene नहीं मिला!"); return; }
+      } else {
+        const entity = getActiveCharacter();
+        if (!entity || !entity.parts) { alert("हाथ में पकड़ाने के लिए पहले कोई कैरेक्टर सेलेक्ट करें!"); return; }
+        parentObj = entity.parts["hand" + mode];
+        if (!parentObj) { alert("कैरेक्टर का हाथ नहीं मिला!"); return; }
+      }
+
+      const old = parentObj.getObjectByName("handPngProp");
+      if (old) parentObj.remove(old);
+
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const loader = new THREE.TextureLoader();
+        loader.load(ev.target.result, (texture) => {
+          texture.colorSpace = THREE.SRGBColorSpace;
+          const geo = new THREE.PlaneGeometry(1, 1);
+          const mat = new THREE.MeshBasicMaterial({
+            map: texture,
+            transparent: true,
+            side: THREE.DoubleSide,
+            alphaTest: 0.1
+          });
+
+          const mesh = new THREE.Mesh(geo, mat);
+          mesh.name = "handPngProp";
+          currentPngMesh = mesh;
+          parentObj.add(mesh);
+          updatePngTransform();
+        });
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  // हटाने का बटन
+  document.getElementById("pngRemoveBtn")?.addEventListener("click", () => {
+    const sc = (typeof scene !== "undefined") ? scene : window.scene;
+    if (sc) {
+      const oldGround = sc.getObjectByName("handPngProp");
+      if (oldGround) sc.remove(oldGround);
+    }
+    const entity = getActiveCharacter();
+    if (entity && entity.parts) {
+      ["L", "R"].forEach(s => {
+        const h = entity.parts["hand" + s];
+        if (h) {
+          const old = h.getObjectByName("handPngProp");
+          if (old) h.remove(old);
+        }
+      });
+    }
+    currentPngMesh = null;
+    if (fileInput) fileInput.value = "";
+  });
+
+  // ✅ सभी स्लाइडरों (pngRotY सहित) को एक साथ जोड़ना
+  ["pngScale", "pngRotZ", "pngRotY", "pngPosX", "pngPosY", "pngPosZ"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener("input", updatePngTransform);
+  });
+})();
+
+// 🔊 All-in-One Web Audio Sound Engine (सभी कैरेक्टर, जानवर, वेहिकल, बारिश/तूफ़ान और MP3 एक साथ)
+(function setupUniversalSoundSystem() {
+  let audioCtx = null;
+  let masterGain = null;
+  let loopTimer = null;
+  let isLooping = false;
+  let customAudioEl = null;
+
+  const soundCatalog = {
+    action: [
+      { id: "walk",   label: "कदम (Walk)" },
+      { id: "eat",    label: "खाना / चबाना (Eat)" },
+      { id: "sword",  label: "तलवार / वार (Weapon)" },
+      { id: "chakra", label: "चक्र घूमना (Chakra)" },
+      { id: "jump",   label: "कूदना (Jump)" }
+    ],
+    expression: [
+      { id: "laugh", label: "हँसी (Laugh)" },
+      { id: "cry",   label: "रोना (Cry)" },
+      { id: "angry", label: "गुस्सा / गुर्राना (Angry)" },
+      { id: "talk",  label: "बोलना (Cartoon Talk)" }
+    ],
+    animal: [
+      { id: "monkey",      label: "बंदर की आवाज़ (Monkey)" },
+      { id: "bird",        label: "पक्षी चहचहाना (Bird)" },
+      { id: "roar",        label: "शेर / राक्षस दहाड़ (Roar)" },
+      { id: "growl",       label: "जानवर गुर्राना (Growl)" },
+      { id: "animalStep",  label: "जानवर के पैरों के कदम" },
+      { id: "horseGallop", label: "घोड़े की टाप (Gallop)" }
+    ],
+    vehicle: [
+      { id: "vehStart", label: "गाड़ी चालू (Start)" },
+      { id: "engine",   label: "गाड़ी / इंजन (Engine)" },
+      { id: "vehSpeed", label: "तेज़ रफ़्तार (Speed)" },
+      { id: "vehBrake", label: "ब्रेक (Brake)" },
+      { id: "vehStop",  label: "रुकना / बंद (Stop)" },
+      { id: "horn",     label: "हॉर्न (Horn)" }
+    ],
+    bg: [
+      { id: "rainDrop",   label: "बारिश की बूँदें (Rain Drops)" },
+      { id: "waterFlow",  label: "तेज़ बारिश / पानी (Rain)" },
+      { id: "wind",       label: "हवा / तूफ़ान (Wind/Storm)" },
+      { id: "thunder",    label: "बिजली गिरना (Thunder)" },
+      { id: "cloudburst", label: "बादल फटना (Cloudburst)" },
+      { id: "forest",     label: "रात / जंगल (Night)" }
+    ]
+  };
+
+  function ensureAudio() {
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AC();
+      masterGain = audioCtx.createGain();
+      const vol = parseFloat(document.getElementById("sndVolume")?.value) || 0.7;
+      masterGain.gain.value = vol;
+      masterGain.connect(audioCtx.destination);
+    }
+    if (audioCtx.state === "suspended") audioCtx.resume();
+  }
+
+  function createNoiseBuffer(duration = 1.0) {
+    const bufferSize = audioCtx.sampleRate * duration;
+    const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+    return buffer;
+  }
+
+  // सभी तरह की आवाज़ें पैदा करने वाला मुख्य फ़ंक्शन
+  window.playStudioSound = function(soundId) {
+    ensureAudio();
+    const now = audioCtx.currentTime;
+
+    if (soundId === "custom" && customAudioEl) {
+      customAudioEl.currentTime = 0;
+      customAudioEl.play().catch(() => {});
+      return;
+    }
+
+    const osc = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    g.connect(masterGain);
+
+    // ─── एक्शन ───
+    if (soundId === "walk") {
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(110, now);
+      osc.frequency.exponentialRampToValueAtTime(42, now + 0.09);
+      g.gain.setValueAtTime(0.6, now);
+      g.gain.exponentialRampToValueAtTime(0.01, now + 0.1);
+      osc.connect(g); osc.start(now); osc.stop(now + 0.11);
+    } else if (soundId === "eat") {
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(220, now);
+      osc.frequency.exponentialRampToValueAtTime(130, now + 0.08);
+      g.gain.setValueAtTime(0.4, now);
+      g.gain.exponentialRampToValueAtTime(0.01, now + 0.09);
+      osc.connect(g); osc.start(now); osc.stop(now + 0.1);
+    } else if (soundId === "sword") {
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = createNoiseBuffer(0.22);
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = "bandpass";
+      filter.frequency.setValueAtTime(1800, now);
+      filter.frequency.exponentialRampToValueAtTime(300, now + 0.2);
+      g.gain.setValueAtTime(0.8, now);
+      g.gain.exponentialRampToValueAtTime(0.01, now + 0.22);
+      noise.connect(filter); filter.connect(g);
+      noise.start(now); noise.stop(now + 0.23);
+    } else if (soundId === "chakra") {
+      osc.type = "sawtooth";
+      osc.frequency.setValueAtTime(180, now);
+      osc.frequency.linearRampToValueAtTime(380, now + 0.2);
+      osc.frequency.linearRampToValueAtTime(180, now + 0.4);
+      g.gain.setValueAtTime(0.18, now);
+      g.gain.exponentialRampToValueAtTime(0.01, now + 0.42);
+      osc.connect(g); osc.start(now); osc.stop(now + 0.43);
+    } else if (soundId === "jump") {
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(180, now);
+      osc.frequency.exponentialRampToValueAtTime(520, now + 0.18);
+      g.gain.setValueAtTime(0.45, now);
+      g.gain.exponentialRampToValueAtTime(0.01, now + 0.2);
+      osc.connect(g); osc.start(now); osc.stop(now + 0.21);
+
+    // ─── एक्सप्रेशन ───
+    } else if (soundId === "laugh") {
+      osc.type = "triangle";
+      [0, 0.14, 0.28].forEach(d => {
+        osc.frequency.setValueAtTime(420, now + d);
+        osc.frequency.exponentialRampToValueAtTime(280, now + d + 0.1);
+      });
+      g.gain.setValueAtTime(0.35, now);
+      g.gain.exponentialRampToValueAtTime(0.01, now + 0.42);
+      osc.connect(g); osc.start(now); osc.stop(now + 0.43);
+    } else if (soundId === "cry") {
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(580, now);
+      osc.frequency.linearRampToValueAtTime(420, now + 0.35);
+      g.gain.setValueAtTime(0.3, now);
+      g.gain.exponentialRampToValueAtTime(0.01, now + 0.38);
+      osc.connect(g); osc.start(now); osc.stop(now + 0.4);
+    } else if (soundId === "angry" || soundId === "roar") {
+      osc.type = "sawtooth";
+      osc.frequency.setValueAtTime(soundId === "roar" ? 130 : 180, now);
+      osc.frequency.exponentialRampToValueAtTime(55, now + 0.45);
+      g.gain.setValueAtTime(0.4, now);
+      g.gain.exponentialRampToValueAtTime(0.01, now + 0.48);
+      osc.connect(g); osc.start(now); osc.stop(now + 0.5);
+    } else if (soundId === "talk") {
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(240 + Math.random() * 180, now);
+      osc.frequency.exponentialRampToValueAtTime(190 + Math.random() * 120, now + 0.12);
+      g.gain.setValueAtTime(0.28, now);
+      g.gain.exponentialRampToValueAtTime(0.01, now + 0.13);
+      osc.connect(g); osc.start(now); osc.stop(now + 0.14);
+
+    // ─── जानवर ───
+    } else if (soundId === "monkey") {
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(650, now);
+      osc.frequency.exponentialRampToValueAtTime(1150, now + 0.08);
+      osc.frequency.exponentialRampToValueAtTime(520, now + 0.18);
+      g.gain.setValueAtTime(0.35, now);
+      g.gain.exponentialRampToValueAtTime(0.01, now + 0.2);
+      osc.connect(g); osc.start(now); osc.stop(now + 0.21);
+    } else if (soundId === "bird") {
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(1600, now);
+      osc.frequency.exponentialRampToValueAtTime(2400, now + 0.06);
+      osc.frequency.exponentialRampToValueAtTime(1400, now + 0.14);
+      g.gain.setValueAtTime(0.25, now);
+      g.gain.exponentialRampToValueAtTime(0.01, now + 0.16);
+      osc.connect(g); osc.start(now); osc.stop(now + 0.17);
+    } else if (soundId === "growl") {
+      osc.type = "sawtooth";
+      const lfo = audioCtx.createOscillator();
+      const lfoGain = audioCtx.createGain();
+      lfo.frequency.value = 18;
+      lfoGain.gain.value = 16;
+      lfo.connect(lfoGain);
+      lfoGain.connect(osc.frequency);
+      osc.frequency.setValueAtTime(85, now);
+      osc.frequency.linearRampToValueAtTime(60, now + 0.5);
+      g.gain.setValueAtTime(0.35, now);
+      g.gain.exponentialRampToValueAtTime(0.01, now + 0.52);
+      osc.connect(g);
+      lfo.start(now); osc.start(now);
+      lfo.stop(now + 0.54); osc.stop(now + 0.54);
+    } else if (soundId === "animalStep") {
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(85, now);
+      osc.frequency.exponentialRampToValueAtTime(32, now + 0.14);
+      g.gain.setValueAtTime(0.85, now);
+      g.gain.exponentialRampToValueAtTime(0.01, now + 0.16);
+      osc.connect(g); osc.start(now); osc.stop(now + 0.17);
+    } else if (soundId === "horseGallop") {
+      [0, 0.1, 0.22].forEach(d => {
+        const o = audioCtx.createOscillator();
+        const og = audioCtx.createGain();
+        o.type = "triangle";
+        o.frequency.setValueAtTime(280, now + d);
+        o.frequency.exponentialRampToValueAtTime(90, now + d + 0.05);
+        og.gain.setValueAtTime(0.45, now + d);
+        og.gain.exponentialRampToValueAtTime(0.01, now + d + 0.06);
+        o.connect(og); og.connect(masterGain);
+        o.start(now + d); o.stop(now + d + 0.07);
+      });
+
+    // ─── वेहिकल (चालू, इंजन, रफ़्तार, ब्रेक, बंद, हॉर्न) ───
+    } else if (soundId === "vehStart") {
+      osc.type = "sawtooth";
+      osc.frequency.setValueAtTime(42, now);
+      osc.frequency.linearRampToValueAtTime(115, now + 0.35);
+      osc.frequency.exponentialRampToValueAtTime(68, now + 0.65);
+      g.gain.setValueAtTime(0.32, now);
+      g.gain.exponentialRampToValueAtTime(0.01, now + 0.68);
+      osc.connect(g); osc.start(now); osc.stop(now + 0.7);
+    } else if (soundId === "engine") {
+      osc.type = "sawtooth";
+      osc.frequency.setValueAtTime(62, now);
+      osc.frequency.linearRampToValueAtTime(88, now + 0.25);
+      g.gain.setValueAtTime(0.22, now);
+      g.gain.exponentialRampToValueAtTime(0.01, now + 0.35);
+      osc.connect(g); osc.start(now); osc.stop(now + 0.36);
+    } else if (soundId === "vehSpeed") {
+      osc.type = "sawtooth";
+      osc.frequency.setValueAtTime(65, now);
+      osc.frequency.exponentialRampToValueAtTime(210, now + 0.75);
+      g.gain.setValueAtTime(0.26, now);
+      g.gain.exponentialRampToValueAtTime(0.01, now + 0.78);
+      osc.connect(g); osc.start(now); osc.stop(now + 0.8);
+    } else if (soundId === "vehBrake") {
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = createNoiseBuffer(0.45);
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = "bandpass";
+      filter.frequency.setValueAtTime(2600, now);
+      filter.frequency.exponentialRampToValueAtTime(1400, now + 0.42);
+      filter.Q.value = 10;
+      g.gain.setValueAtTime(0.45, now);
+      g.gain.exponentialRampToValueAtTime(0.01, now + 0.44);
+      noise.connect(filter); filter.connect(g);
+      noise.start(now); noise.stop(now + 0.45);
+    } else if (soundId === "vehStop") {
+      osc.type = "sawtooth";
+      osc.frequency.setValueAtTime(85, now);
+      osc.frequency.exponentialRampToValueAtTime(28, now + 0.65);
+      g.gain.setValueAtTime(0.3, now);
+      g.gain.exponentialRampToValueAtTime(0.01, now + 0.68);
+      osc.connect(g); osc.start(now); osc.stop(now + 0.7);
+    } else if (soundId === "horn") {
+      osc.type = "square";
+      osc.frequency.setValueAtTime(420, now);
+      g.gain.setValueAtTime(0.22, now);
+      g.gain.exponentialRampToValueAtTime(0.01, now + 0.35);
+      osc.connect(g); osc.start(now); osc.stop(now + 0.36);
+
+    // ─── बैकग्राउंड (बारिश, पानी, हवा/तूफ़ान, बिजली, बादल फटना, रात/जंगल) ───
+    } else if (soundId === "rainDrop") {
+      osc.type = "sine";
+      const base = 750 + Math.random() * 550;
+      osc.frequency.setValueAtTime(base, now);
+      osc.frequency.exponentialRampToValueAtTime(base * 1.45, now + 0.06);
+      g.gain.setValueAtTime(0.28, now);
+      g.gain.exponentialRampToValueAtTime(0.01, now + 0.08);
+      osc.connect(g); osc.start(now); osc.stop(now + 0.09);
+    } else if (soundId === "waterFlow") {
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = createNoiseBuffer(0.95);
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = "bandpass";
+      filter.frequency.value = 1100;
+      filter.Q.value = 0.8;
+      g.gain.setValueAtTime(0.3, now);
+      g.gain.exponentialRampToValueAtTime(0.01, now + 0.92);
+      noise.connect(filter); filter.connect(g);
+      noise.start(now); noise.stop(now + 0.94);
+    } else if (soundId === "wind" || soundId === "forest") {
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = createNoiseBuffer(0.9);
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = "lowpass";
+      filter.frequency.value = soundId === "wind" ? 420 : 950;
+      g.gain.setValueAtTime(0.25, now);
+      g.gain.exponentialRampToValueAtTime(0.01, now + 0.88);
+      noise.connect(filter); filter.connect(g);
+      noise.start(now); noise.stop(now + 0.9);
+    } else if (soundId === "thunder") {
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = createNoiseBuffer(1.4);
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(1600, now);
+      filter.frequency.exponentialRampToValueAtTime(110, now + 1.3);
+      g.gain.setValueAtTime(0.95, now);
+      g.gain.exponentialRampToValueAtTime(0.01, now + 1.35);
+      noise.connect(filter); filter.connect(g);
+      noise.start(now); noise.stop(now + 1.4);
+    } else if (soundId === "cloudburst") {
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = createNoiseBuffer(1.6);
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(2200, now);
+      filter.frequency.linearRampToValueAtTime(320, now + 1.5);
+      g.gain.setValueAtTime(0.85, now);
+      g.gain.exponentialRampToValueAtTime(0.01, now + 1.55);
+      noise.connect(filter); filter.connect(g);
+      noise.start(now); noise.stop(now + 1.6);
+    }
+  };
+
+  function populateSoundList() {
+    const cat = document.getElementById("sndCategory")?.value || "action";
+    const typeSel = document.getElementById("sndType");
+    if (!typeSel) return;
+    typeSel.innerHTML = "";
+    (soundCatalog[cat] || []).forEach(item => {
+      const opt = document.createElement("option");
+      opt.value = item.id;
+      opt.textContent = item.label;
+      opt.style.color = "#000";
+      typeSel.appendChild(opt);
+    });
+    if (customAudioEl) {
+      const opt = document.createElement("option");
+      opt.value = "custom";
+      opt.textContent = "🎵 मेरी MP3 फ़ाइल";
+      opt.style.color = "#000";
+      typeSel.appendChild(opt);
+    }
+  }
+
+  function stopLoop() {
+    if (loopTimer) { clearInterval(loopTimer); loopTimer = null; }
+    if (customAudioEl) { customAudioEl.pause(); customAudioEl.currentTime = 0; }
+    isLooping = false;
+    const loopBtn = document.getElementById("sndLoopBtn");
+    if (loopBtn) loopBtn.textContent = "↻ लूप: बंद";
+  }
+
+  document.getElementById("sndCategory")?.addEventListener("change", populateSoundList);
+
+  document.getElementById("sndPlayBtn")?.addEventListener("click", () => {
+    const sId = document.getElementById("sndType")?.value;
+    if (sId) window.playStudioSound(sId);
+  });
+
+  document.getElementById("sndLoopBtn")?.addEventListener("click", () => {
+    if (isLooping) {
+      stopLoop();
+    } else {
+      isLooping = true;
+      const loopBtn = document.getElementById("sndLoopBtn");
+      if (loopBtn) loopBtn.textContent = "↻ लूप: चालू";
+      const sId = document.getElementById("sndType")?.value;
+
+      if (sId === "custom" && customAudioEl) {
+        customAudioEl.loop = true; // ✅ MP3 बिना कटे लगातार बजेगी
+        customAudioEl.currentTime = 0;
+        customAudioEl.play().catch(() => {});
+      } else {
+        window.playStudioSound(sId);
+        // हर आवाज़ के लिए सही लूप टाइमिंग (मिलीसेकंड में)
+        const loopDelays = {
+          rainDrop: 220,
+          horseGallop: 360,
+          walk: 500,
+          animalStep: 520,
+          waterFlow: 880,
+          wind: 850,
+          forest: 850,
+          thunder: 1800,
+          cloudburst: 1550
+        };
+        const delay = loopDelays[sId] || 650;
+        loopTimer = setInterval(() => window.playStudioSound(document.getElementById("sndType")?.value), delay);
+      }
+    }
+  });
+
+  document.getElementById("sndStopAllBtn")?.addEventListener("click", stopLoop);
+
+  document.getElementById("sndVolume")?.addEventListener("input", (e) => {
+    const v = parseFloat(e.target.value) || 0;
+    document.getElementById("sndVolVal").textContent = Math.round(v * 100) + "%";
+    if (masterGain) masterGain.gain.value = v;
+    if (customAudioEl) customAudioEl.volume = v;
+  });
+
+  document.getElementById("sndFileInput")?.addEventListener("change", (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    if (customAudioEl) { customAudioEl.pause(); customAudioEl = null; }
+    const url = URL.createObjectURL(file);
+    customAudioEl = new Audio(url);
+    customAudioEl.volume = parseFloat(document.getElementById("sndVolume")?.value) || 0.7;
+    customAudioEl.loop = isLooping; // लूप चालू हो तो MP3 लगातार दोहराएगी
+    populateSoundList();
+    document.getElementById("sndType").value = "custom";
+    customAudioEl.play().catch(() => {});
+  });
+
+  populateSoundList();
+})();
+
 </script>
 </body>
 </html>
