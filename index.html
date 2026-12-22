@@ -9,7 +9,22 @@
   <title>Character Designer V2 (3D) - FlipaClip Studio</title>
   <style>
       html, body {
-  overscroll-behavior-y: none; /* ✅ ऊपर खींचने पर पेज रीलोड/रीसेट बंद */
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden; /* मुख्य पेज को स्क्रॉल होने से रोकता है */
+  position: fixed; /* मोबाइल वेबव्यू में पेज को ऊपर-नीचे खिंचने से रोकता है */
+  overscroll-behavior: none;
+  touch-action: none;
+}
+
+/* आपके स्क्रॉल होने वाले पैनल के लिए */
+.panel, #controlPanel, .tut-box {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y; /* केवल पैनल के अंदर उंगली से स्क्रॉल करने की अनुमति */
+  -webkit-overflow-scrolling: touch;
 }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
@@ -10874,7 +10889,20 @@ document.addEventListener("click", function(e) {
 
   populateSoundList();
 })();
+let startY = 0;
+document.addEventListener('touchstart', (e) => {
+  startY = e.touches[0].clientY;
+}, { passive: true });
 
+document.addEventListener('touchmove', (e) => {
+  const currentY = e.touches[0].clientY;
+  const scrollable = e.target.closest('.panel, #controlPanel, .tut-box');
+  
+  // अगर पैनल सबसे ऊपर है और यूज़र नीचे खींच रहा है, तो रिफ्रेश रोक दें
+  if (!scrollable || (scrollable.scrollTop <= 0 && currentY > startY)) {
+    if (e.cancelable) e.preventDefault();
+  }
+}, { passive: false });
 </script>
 </body>
 </html>
